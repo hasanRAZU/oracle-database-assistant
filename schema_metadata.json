@@ -1,0 +1,2524 @@
+{
+    "tables": {
+        "ACCOUNT_TRANSACTIONS": [
+            {
+                "column_name": "TRANSACTION_ID",
+                "data_type": "NUMBER",
+                "data_length": 22,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "N",
+                "primary_key": "YES"
+            },
+            {
+                "column_name": "ACCOUNT_NUMBER",
+                "data_type": "VARCHAR2",
+                "data_length": 20,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "Y",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "TRANSACTION_DATE",
+                "data_type": "DATE",
+                "data_length": 7,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "Y",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "DESCRIPTION",
+                "data_type": "VARCHAR2",
+                "data_length": 100,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "Y",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "DEBIT_AMOUNT",
+                "data_type": "NUMBER",
+                "data_length": 22,
+                "data_precision": 15,
+                "data_scale": 2,
+                "nullable": "Y",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "CREDIT_AMOUNT",
+                "data_type": "NUMBER",
+                "data_length": 22,
+                "data_precision": 15,
+                "data_scale": 2,
+                "nullable": "Y",
+                "primary_key": "NO"
+            }
+        ],
+        "ACNTS_RAZU": [
+            {
+                "column_name": "CLIENT_NUM",
+                "data_type": "NUMBER",
+                "data_length": 22,
+                "data_precision": 11,
+                "data_scale": 0,
+                "nullable": "Y",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "ACTUAL_ACCNUM",
+                "data_type": "NUMBER",
+                "data_length": 22,
+                "data_precision": 11,
+                "data_scale": 0,
+                "nullable": "Y",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "INTERNAL_ACNUM",
+                "data_type": "NUMBER",
+                "data_length": 22,
+                "data_precision": 11,
+                "data_scale": 0,
+                "nullable": "N",
+                "primary_key": "YES"
+            },
+            {
+                "column_name": "PROD_CODE",
+                "data_type": "NUMBER",
+                "data_length": 22,
+                "data_precision": 4,
+                "data_scale": 0,
+                "nullable": "Y",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "AC_TYPE",
+                "data_type": "VARCHAR2",
+                "data_length": 25,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "Y",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "AC_SUB_TYPE",
+                "data_type": "VARCHAR2",
+                "data_length": 25,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "Y",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "OPENING_DATE",
+                "data_type": "DATE",
+                "data_length": 7,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "Y",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "CLOSURE_DATE",
+                "data_type": "DATE",
+                "data_length": 7,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "Y",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "BRN_CODE",
+                "data_type": "NUMBER",
+                "data_length": 22,
+                "data_precision": 2,
+                "data_scale": 0,
+                "nullable": "Y",
+                "primary_key": "NO"
+            }
+        ],
+        "ACSUBTYPES": [
+            {
+                "column_name": "AC_TYPE",
+                "data_type": "VARCHAR2",
+                "data_length": 25,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "Y",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "AC_SUB_TYPE",
+                "data_type": "VARCHAR2",
+                "data_length": 18,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "N",
+                "primary_key": "YES"
+            },
+            {
+                "column_name": "AC_SUB_TYPE_DESCN",
+                "data_type": "VARCHAR2",
+                "data_length": 10,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "Y",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "ACTYPE_SUB_TYPE_REQD",
+                "data_type": "VARCHAR2",
+                "data_length": 3,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "Y",
+                "primary_key": "NO"
+            }
+        ],
+        "ACSUBTYPES_RAZU": [
+            {
+                "column_name": "AC_TYPE",
+                "data_type": "VARCHAR2",
+                "data_length": 25,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "N",
+                "primary_key": "YES"
+            },
+            {
+                "column_name": "AC_SUB_TYPE",
+                "data_type": "VARCHAR2",
+                "data_length": 25,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "N",
+                "primary_key": "YES"
+            },
+            {
+                "column_name": "AC_SUB_TYPE_DESCN",
+                "data_type": "VARCHAR2",
+                "data_length": 25,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "Y",
+                "primary_key": "NO"
+            }
+        ],
+        "ACTYPES": [
+            {
+                "column_name": "AC_TYPE",
+                "data_type": "VARCHAR2",
+                "data_length": 25,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "N",
+                "primary_key": "YES"
+            },
+            {
+                "column_name": "AC_TYPE_DESC",
+                "data_type": "VARCHAR2",
+                "data_length": 100,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "Y",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "ACTYPE_SUB_TYPE_REQ",
+                "data_type": "VARCHAR2",
+                "data_length": 3,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "Y",
+                "primary_key": "NO"
+            }
+        ],
+        "ACTYPES_RAZU": [
+            {
+                "column_name": "AC_TYPE",
+                "data_type": "VARCHAR2",
+                "data_length": 25,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "N",
+                "primary_key": "YES"
+            },
+            {
+                "column_name": "AC_TYPE_DESC",
+                "data_type": "VARCHAR2",
+                "data_length": 25,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "Y",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "ACTYPE_SUB_TYPE_REQD",
+                "data_type": "VARCHAR2",
+                "data_length": 3,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "Y",
+                "primary_key": "NO"
+            }
+        ],
+        "COUNTRIES": [
+            {
+                "column_name": "COUNTRY_ID",
+                "data_type": "CHAR",
+                "data_length": 2,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "N",
+                "primary_key": "YES"
+            },
+            {
+                "column_name": "COUNTRY_NAME",
+                "data_type": "VARCHAR2",
+                "data_length": 40,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "Y",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "REGION_ID",
+                "data_type": "NUMBER",
+                "data_length": 22,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "Y",
+                "primary_key": "NO"
+            }
+        ],
+        "DEPARTMENT": [
+            {
+                "column_name": "DEPT_ID",
+                "data_type": "NUMBER",
+                "data_length": 22,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "N",
+                "primary_key": "YES"
+            },
+            {
+                "column_name": "DEPT_NAME",
+                "data_type": "VARCHAR2",
+                "data_length": 20,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "Y",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "LOC_ID",
+                "data_type": "NUMBER",
+                "data_length": 22,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "Y",
+                "primary_key": "NO"
+            }
+        ],
+        "DEPARTMENTS": [
+            {
+                "column_name": "DEPARTMENT_ID",
+                "data_type": "NUMBER",
+                "data_length": 22,
+                "data_precision": 4,
+                "data_scale": 0,
+                "nullable": "N",
+                "primary_key": "YES"
+            },
+            {
+                "column_name": "DEPARTMENT_NAME",
+                "data_type": "VARCHAR2",
+                "data_length": 30,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "N",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "MANAGER_ID",
+                "data_type": "NUMBER",
+                "data_length": 22,
+                "data_precision": 6,
+                "data_scale": 0,
+                "nullable": "Y",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "LOCATION_ID",
+                "data_type": "NUMBER",
+                "data_length": 22,
+                "data_precision": 4,
+                "data_scale": 0,
+                "nullable": "Y",
+                "primary_key": "NO"
+            }
+        ],
+        "DEPARTMENT_DENORMS": [
+            {
+                "column_name": "DEPARTMENT_ID",
+                "data_type": "NUMBER",
+                "data_length": 22,
+                "data_precision": 6,
+                "data_scale": 0,
+                "nullable": "Y",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "MAX_SALARY",
+                "data_type": "NUMBER",
+                "data_length": 22,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "Y",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "EMPLOYEE_NAMES",
+                "data_type": "UC_EMPLOYEE_NAMES_VAT",
+                "data_length": 3752,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "Y",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "EMPLOYEE_IDS",
+                "data_type": "EMPLOYEE_IDS_NTT",
+                "data_length": 16,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "Y",
+                "primary_key": "NO"
+            }
+        ],
+        "DEPT_20": [
+            {
+                "column_name": "EMPID",
+                "data_type": "NUMBER",
+                "data_length": 22,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "N",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "NAME",
+                "data_type": "VARCHAR2",
+                "data_length": 100,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "N",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "DEPARTMENT",
+                "data_type": "NUMBER",
+                "data_length": 22,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "Y",
+                "primary_key": "NO"
+            }
+        ],
+        "EMPLOYEE": [
+            {
+                "column_name": "EMP_ID",
+                "data_type": "NUMBER",
+                "data_length": 22,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "N",
+                "primary_key": "YES"
+            },
+            {
+                "column_name": "SALARY",
+                "data_type": "NUMBER",
+                "data_length": 22,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "Y",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "DEPT_ID",
+                "data_type": "NUMBER",
+                "data_length": 22,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "Y",
+                "primary_key": "NO"
+            }
+        ],
+        "EMPLOYEES": [
+            {
+                "column_name": "EMPLOYEE_ID",
+                "data_type": "NUMBER",
+                "data_length": 22,
+                "data_precision": 6,
+                "data_scale": 0,
+                "nullable": "N",
+                "primary_key": "YES"
+            },
+            {
+                "column_name": "FIRST_NAME",
+                "data_type": "VARCHAR2",
+                "data_length": 20,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "N",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "LAST_NAME",
+                "data_type": "VARCHAR2",
+                "data_length": 25,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "N",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "EMAIL",
+                "data_type": "VARCHAR2",
+                "data_length": 25,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "N",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "PHONE_NUMBER",
+                "data_type": "VARCHAR2",
+                "data_length": 20,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "Y",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "HIRE_DATE",
+                "data_type": "DATE",
+                "data_length": 7,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "N",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "JOB_ID",
+                "data_type": "VARCHAR2",
+                "data_length": 10,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "N",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "SALARY",
+                "data_type": "NUMBER",
+                "data_length": 22,
+                "data_precision": 8,
+                "data_scale": 2,
+                "nullable": "Y",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "COMMISSION_PCT",
+                "data_type": "NUMBER",
+                "data_length": 22,
+                "data_precision": 2,
+                "data_scale": 2,
+                "nullable": "Y",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "MANAGER_ID",
+                "data_type": "NUMBER",
+                "data_length": 22,
+                "data_precision": 6,
+                "data_scale": 0,
+                "nullable": "Y",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "DEPARTMENT_ID",
+                "data_type": "NUMBER",
+                "data_length": 22,
+                "data_precision": 4,
+                "data_scale": 0,
+                "nullable": "Y",
+                "primary_key": "NO"
+            }
+        ],
+        "EMP_LEAVE_REG": [
+            {
+                "column_name": "LEAVE_ID",
+                "data_type": "NUMBER",
+                "data_length": 22,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "Y",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "EMP_ID",
+                "data_type": "NUMBER",
+                "data_length": 22,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "Y",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "EMP_NAME",
+                "data_type": "VARCHAR2",
+                "data_length": 50,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "Y",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "LEAVE_START_DATE",
+                "data_type": "DATE",
+                "data_length": 7,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "Y",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "LEAVE_END_DATE",
+                "data_type": "DATE",
+                "data_length": 7,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "Y",
+                "primary_key": "NO"
+            }
+        ],
+        "EVENTS": [
+            {
+                "column_name": "EVENTID",
+                "data_type": "NUMBER",
+                "data_length": 22,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "N",
+                "primary_key": "YES"
+            },
+            {
+                "column_name": "EVENTNAME",
+                "data_type": "VARCHAR2",
+                "data_length": 100,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "N",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "EVENTDATE",
+                "data_type": "DATE",
+                "data_length": 7,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "N",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "CAPACITY",
+                "data_type": "NUMBER",
+                "data_length": 22,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "Y",
+                "primary_key": "NO"
+            }
+        ],
+        "FUAD_DEPARTMENT": [
+            {
+                "column_name": "DEPARTMENT_ID",
+                "data_type": "NUMBER",
+                "data_length": 22,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "N",
+                "primary_key": "YES"
+            },
+            {
+                "column_name": "DEPARTMENT_NAME",
+                "data_type": "VARCHAR2",
+                "data_length": 100,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "N",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "LOCATION",
+                "data_type": "VARCHAR2",
+                "data_length": 100,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "Y",
+                "primary_key": "NO"
+            }
+        ],
+        "FUAD_DEPT_ALIAS": [
+            {
+                "column_name": "DEPARTMENT",
+                "data_type": "VARCHAR2",
+                "data_length": 100,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "N",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "LOC",
+                "data_type": "VARCHAR2",
+                "data_length": 100,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "Y",
+                "primary_key": "NO"
+            }
+        ],
+        "FUAD_EMP": [
+            {
+                "column_name": "EMP_ID",
+                "data_type": "NUMBER",
+                "data_length": 22,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "N",
+                "primary_key": "YES"
+            },
+            {
+                "column_name": "EMP_NAME",
+                "data_type": "VARCHAR2",
+                "data_length": 100,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "N",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "LEAVE_START_DATE",
+                "data_type": "DATE",
+                "data_length": 7,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "Y",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "LEAVE_END_DATE",
+                "data_type": "DATE",
+                "data_length": 7,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "Y",
+                "primary_key": "NO"
+            }
+        ],
+        "FUAD_EMPER": [
+            {
+                "column_name": "ID",
+                "data_type": "NUMBER",
+                "data_length": 22,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "N",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "NAME",
+                "data_type": "VARCHAR2",
+                "data_length": 100,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "N",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "DEPARTMENT",
+                "data_type": "NUMBER",
+                "data_length": 22,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "Y",
+                "primary_key": "NO"
+            }
+        ],
+        "FUAD_EMPLOYEE": [
+            {
+                "column_name": "EMP_ID",
+                "data_type": "NUMBER",
+                "data_length": 22,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "N",
+                "primary_key": "YES"
+            },
+            {
+                "column_name": "EMP_NAME",
+                "data_type": "VARCHAR2",
+                "data_length": 100,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "N",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "DEPARTMENT_ID",
+                "data_type": "NUMBER",
+                "data_length": 22,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "Y",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "SALARY",
+                "data_type": "NUMBER",
+                "data_length": 22,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "Y",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "HIRE_DATE",
+                "data_type": "DATE",
+                "data_length": 7,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "Y",
+                "primary_key": "NO"
+            }
+        ],
+        "FUAD_ENGINEERING": [
+            {
+                "column_name": "EMPID",
+                "data_type": "NUMBER",
+                "data_length": 22,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "N",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "NAME",
+                "data_type": "VARCHAR2",
+                "data_length": 100,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "N",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "DEPARTMENT",
+                "data_type": "NUMBER",
+                "data_length": 22,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "Y",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "SALARY",
+                "data_type": "NUMBER",
+                "data_length": 22,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "Y",
+                "primary_key": "NO"
+            }
+        ],
+        "FUAD_MARKS_SLAB": [
+            {
+                "column_name": "GRADE",
+                "data_type": "VARCHAR2",
+                "data_length": 2,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "N",
+                "primary_key": "YES"
+            },
+            {
+                "column_name": "MIN_MARKS",
+                "data_type": "NUMBER",
+                "data_length": 22,
+                "data_precision": 3,
+                "data_scale": 0,
+                "nullable": "Y",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "MAX_MARKS",
+                "data_type": "NUMBER",
+                "data_length": 22,
+                "data_precision": 3,
+                "data_scale": 0,
+                "nullable": "Y",
+                "primary_key": "NO"
+            }
+        ],
+        "FUAD_SECOND_VIEW": [
+            {
+                "column_name": "EMPLOYEE_ID",
+                "data_type": "NUMBER",
+                "data_length": 22,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "N",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "NAME",
+                "data_type": "VARCHAR2",
+                "data_length": 100,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "N",
+                "primary_key": "NO"
+            }
+        ],
+        "FUAD_STUDENT_MARKSHEET": [
+            {
+                "column_name": "STUDENT_ID",
+                "data_type": "NUMBER",
+                "data_length": 22,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "N",
+                "primary_key": "YES"
+            },
+            {
+                "column_name": "STUDENT_NAME",
+                "data_type": "VARCHAR2",
+                "data_length": 50,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "Y",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "TOTAL_MARKS",
+                "data_type": "NUMBER",
+                "data_length": 22,
+                "data_precision": 3,
+                "data_scale": 0,
+                "nullable": "Y",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "RESULT",
+                "data_type": "VARCHAR2",
+                "data_length": 2,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "Y",
+                "primary_key": "NO"
+            }
+        ],
+        "FUAD_VIEW": [
+            {
+                "column_name": "EMP_ID",
+                "data_type": "NUMBER",
+                "data_length": 22,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "N",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "EMP_NAME",
+                "data_type": "VARCHAR2",
+                "data_length": 100,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "N",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "DEPARTMENT_ID",
+                "data_type": "NUMBER",
+                "data_length": 22,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "Y",
+                "primary_key": "NO"
+            }
+        ],
+        "HR_JUST_NAMES": [
+            {
+                "column_name": "DEPARTMENT_NAME",
+                "data_type": "VARCHAR2",
+                "data_length": 30,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "N",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "LAST_NAME",
+                "data_type": "VARCHAR2",
+                "data_length": 25,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "N",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "FIRST_NAME",
+                "data_type": "VARCHAR2",
+                "data_length": 20,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "N",
+                "primary_key": "NO"
+            }
+        ],
+        "JOBS": [
+            {
+                "column_name": "JOB_ID",
+                "data_type": "VARCHAR2",
+                "data_length": 10,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "N",
+                "primary_key": "YES"
+            },
+            {
+                "column_name": "JOB_TITLE",
+                "data_type": "VARCHAR2",
+                "data_length": 35,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "N",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "MIN_SALARY",
+                "data_type": "NUMBER",
+                "data_length": 22,
+                "data_precision": 6,
+                "data_scale": 0,
+                "nullable": "Y",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "MAX_SALARY",
+                "data_type": "NUMBER",
+                "data_length": 22,
+                "data_precision": 6,
+                "data_scale": 0,
+                "nullable": "Y",
+                "primary_key": "NO"
+            }
+        ],
+        "JOB_HISTORY": [
+            {
+                "column_name": "EMPLOYEE_ID",
+                "data_type": "NUMBER",
+                "data_length": 22,
+                "data_precision": 6,
+                "data_scale": 0,
+                "nullable": "N",
+                "primary_key": "YES"
+            },
+            {
+                "column_name": "START_DATE",
+                "data_type": "DATE",
+                "data_length": 7,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "N",
+                "primary_key": "YES"
+            },
+            {
+                "column_name": "END_DATE",
+                "data_type": "DATE",
+                "data_length": 7,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "N",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "JOB_ID",
+                "data_type": "VARCHAR2",
+                "data_length": 10,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "N",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "DEPARTMENT_ID",
+                "data_type": "NUMBER",
+                "data_length": 22,
+                "data_precision": 4,
+                "data_scale": 0,
+                "nullable": "Y",
+                "primary_key": "NO"
+            }
+        ],
+        "LOCATION": [
+            {
+                "column_name": "LOC_ID",
+                "data_type": "NUMBER",
+                "data_length": 22,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "N",
+                "primary_key": "YES"
+            },
+            {
+                "column_name": "CITY",
+                "data_type": "VARCHAR2",
+                "data_length": 15,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "Y",
+                "primary_key": "NO"
+            }
+        ],
+        "LOCATIONS": [
+            {
+                "column_name": "LOCATION_ID",
+                "data_type": "NUMBER",
+                "data_length": 22,
+                "data_precision": 4,
+                "data_scale": 0,
+                "nullable": "N",
+                "primary_key": "YES"
+            },
+            {
+                "column_name": "STREET_ADDRESS",
+                "data_type": "VARCHAR2",
+                "data_length": 40,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "Y",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "POSTAL_CODE",
+                "data_type": "VARCHAR2",
+                "data_length": 12,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "Y",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "CITY",
+                "data_type": "VARCHAR2",
+                "data_length": 30,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "N",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "STATE_PROVINCE",
+                "data_type": "VARCHAR2",
+                "data_length": 25,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "Y",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "COUNTRY_ID",
+                "data_type": "CHAR",
+                "data_length": 2,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "Y",
+                "primary_key": "NO"
+            }
+        ],
+        "MARKS_SLAB": [
+            {
+                "column_name": "GRADE",
+                "data_type": "VARCHAR2",
+                "data_length": 2,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "N",
+                "primary_key": "YES"
+            },
+            {
+                "column_name": "MIN_MARKS",
+                "data_type": "NUMBER",
+                "data_length": 22,
+                "data_precision": 3,
+                "data_scale": 0,
+                "nullable": "Y",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "MAX_MARKS",
+                "data_type": "NUMBER",
+                "data_length": 22,
+                "data_precision": 3,
+                "data_scale": 0,
+                "nullable": "Y",
+                "primary_key": "NO"
+            }
+        ],
+        "MARKS_SLAB_RAZU": [
+            {
+                "column_name": "GRADE",
+                "data_type": "VARCHAR2",
+                "data_length": 2,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "N",
+                "primary_key": "YES"
+            },
+            {
+                "column_name": "MIN_MARKS",
+                "data_type": "NUMBER",
+                "data_length": 22,
+                "data_precision": 3,
+                "data_scale": 0,
+                "nullable": "Y",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "MAX_MARKS",
+                "data_type": "NUMBER",
+                "data_length": 22,
+                "data_precision": 3,
+                "data_scale": 0,
+                "nullable": "Y",
+                "primary_key": "NO"
+            }
+        ],
+        "MARKS_SLAB_SANZANA": [
+            {
+                "column_name": "GRADE",
+                "data_type": "VARCHAR2",
+                "data_length": 2,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "N",
+                "primary_key": "YES"
+            },
+            {
+                "column_name": "MIN_MARKS",
+                "data_type": "NUMBER",
+                "data_length": 22,
+                "data_precision": 3,
+                "data_scale": 0,
+                "nullable": "Y",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "MAX_MARKS",
+                "data_type": "NUMBER",
+                "data_length": 22,
+                "data_precision": 3,
+                "data_scale": 0,
+                "nullable": "Y",
+                "primary_key": "NO"
+            }
+        ],
+        "MEMBERS": [
+            {
+                "column_name": "MEMBERID",
+                "data_type": "NUMBER",
+                "data_length": 22,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "N",
+                "primary_key": "YES"
+            },
+            {
+                "column_name": "FULLNAME",
+                "data_type": "VARCHAR2",
+                "data_length": 100,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "Y",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "JOINDATE",
+                "data_type": "DATE",
+                "data_length": 7,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "Y",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "EMAIL",
+                "data_type": "VARCHAR2",
+                "data_length": 100,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "Y",
+                "primary_key": "NO"
+            }
+        ],
+        "PRODUCTS": [
+            {
+                "column_name": "PRODUCT_ID",
+                "data_type": "NUMBER",
+                "data_length": 22,
+                "data_precision": null,
+                "data_scale": 0,
+                "nullable": "N",
+                "primary_key": "YES"
+            },
+            {
+                "column_name": "PRODUCT_NAME",
+                "data_type": "VARCHAR2",
+                "data_length": 50,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "Y",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "CATEGORY",
+                "data_type": "VARCHAR2",
+                "data_length": 30,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "Y",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "PRICE",
+                "data_type": "NUMBER",
+                "data_length": 22,
+                "data_precision": 10,
+                "data_scale": 2,
+                "nullable": "Y",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "STOCK",
+                "data_type": "NUMBER",
+                "data_length": 22,
+                "data_precision": null,
+                "data_scale": 0,
+                "nullable": "Y",
+                "primary_key": "NO"
+            }
+        ],
+        "PRODUCTS_SANZANA": [
+            {
+                "column_name": "PRODUCT_ID",
+                "data_type": "NUMBER",
+                "data_length": 22,
+                "data_precision": 4,
+                "data_scale": 0,
+                "nullable": "N",
+                "primary_key": "YES"
+            },
+            {
+                "column_name": "PRODUCT_NAME",
+                "data_type": "VARCHAR2",
+                "data_length": 50,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "Y",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "CATEGORY",
+                "data_type": "VARCHAR2",
+                "data_length": 20,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "Y",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "PRICE",
+                "data_type": "NUMBER",
+                "data_length": 22,
+                "data_precision": 10,
+                "data_scale": 0,
+                "nullable": "Y",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "STOCK",
+                "data_type": "NUMBER",
+                "data_length": 22,
+                "data_precision": 2,
+                "data_scale": 0,
+                "nullable": "Y",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "VENUE",
+                "data_type": "VARCHAR2",
+                "data_length": 15,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "Y",
+                "primary_key": "NO"
+            }
+        ],
+        "PRODUCT_RAZU": [
+            {
+                "column_name": "PROD_CODE",
+                "data_type": "NUMBER",
+                "data_length": 22,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "N",
+                "primary_key": "YES"
+            },
+            {
+                "column_name": "PRODUCT_NAME",
+                "data_type": "VARCHAR2",
+                "data_length": 25,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "Y",
+                "primary_key": "NO"
+            }
+        ],
+        "RAG_CHUNKS": [
+            {
+                "column_name": "ID",
+                "data_type": "VARCHAR2",
+                "data_length": 36,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "N",
+                "primary_key": "YES"
+            },
+            {
+                "column_name": "DOCUMENT_ID",
+                "data_type": "VARCHAR2",
+                "data_length": 36,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "N",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "USER_ID",
+                "data_type": "VARCHAR2",
+                "data_length": 36,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "N",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "PAGE_NUMBER",
+                "data_type": "NUMBER",
+                "data_length": 22,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "N",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "CHUNK_INDEX",
+                "data_type": "NUMBER",
+                "data_length": 22,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "N",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "CHUNK_TEXT",
+                "data_type": "CLOB",
+                "data_length": 4000,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "N",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "EMBEDDING",
+                "data_type": "BLOB",
+                "data_length": 4000,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "N",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "CLUSTER_ID",
+                "data_type": "NUMBER",
+                "data_length": 22,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "N",
+                "primary_key": "NO"
+            }
+        ],
+        "RAG_CLUSTERS": [
+            {
+                "column_name": "USER_ID",
+                "data_type": "VARCHAR2",
+                "data_length": 36,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "N",
+                "primary_key": "YES"
+            },
+            {
+                "column_name": "CLUSTER_ID",
+                "data_type": "NUMBER",
+                "data_length": 22,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "N",
+                "primary_key": "YES"
+            },
+            {
+                "column_name": "CENTROID",
+                "data_type": "BLOB",
+                "data_length": 4000,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "N",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "MEMBER_COUNT",
+                "data_type": "NUMBER",
+                "data_length": 22,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "N",
+                "primary_key": "NO"
+            }
+        ],
+        "RAG_DOCUMENTS": [
+            {
+                "column_name": "ID",
+                "data_type": "VARCHAR2",
+                "data_length": 36,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "N",
+                "primary_key": "YES"
+            },
+            {
+                "column_name": "USER_ID",
+                "data_type": "VARCHAR2",
+                "data_length": 36,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "N",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "ORIGINAL_NAME",
+                "data_type": "VARCHAR2",
+                "data_length": 1000,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "N",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "STORED_PATH",
+                "data_type": "VARCHAR2",
+                "data_length": 2000,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "N",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "SHA256",
+                "data_type": "VARCHAR2",
+                "data_length": 64,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "N",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "STATUS",
+                "data_type": "VARCHAR2",
+                "data_length": 32,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "N",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "CHUNK_COUNT",
+                "data_type": "NUMBER",
+                "data_length": 22,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "N",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "CREATED_AT",
+                "data_type": "TIMESTAMP(6)",
+                "data_length": 11,
+                "data_precision": null,
+                "data_scale": 6,
+                "nullable": "N",
+                "primary_key": "NO"
+            }
+        ],
+        "RAG_SESSIONS": [
+            {
+                "column_name": "ID",
+                "data_type": "VARCHAR2",
+                "data_length": 36,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "N",
+                "primary_key": "YES"
+            },
+            {
+                "column_name": "USER_ID",
+                "data_type": "VARCHAR2",
+                "data_length": 36,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "N",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "EXPIRES_AT",
+                "data_type": "NUMBER",
+                "data_length": 22,
+                "data_precision": 19,
+                "data_scale": 0,
+                "nullable": "N",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "REVOKED_AT",
+                "data_type": "TIMESTAMP(6)",
+                "data_length": 11,
+                "data_precision": null,
+                "data_scale": 6,
+                "nullable": "Y",
+                "primary_key": "NO"
+            }
+        ],
+        "RAG_USERS": [
+            {
+                "column_name": "ID",
+                "data_type": "VARCHAR2",
+                "data_length": 36,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "N",
+                "primary_key": "YES"
+            },
+            {
+                "column_name": "EMAIL",
+                "data_type": "VARCHAR2",
+                "data_length": 320,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "N",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "PASSWORD_HASH",
+                "data_type": "VARCHAR2",
+                "data_length": 512,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "N",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "CREATED_AT",
+                "data_type": "TIMESTAMP(6)",
+                "data_length": 11,
+                "data_precision": null,
+                "data_scale": 6,
+                "nullable": "N",
+                "primary_key": "NO"
+            }
+        ],
+        "REGIONS": [
+            {
+                "column_name": "REGION_ID",
+                "data_type": "NUMBER",
+                "data_length": 22,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "N",
+                "primary_key": "YES"
+            },
+            {
+                "column_name": "REGION_NAME",
+                "data_type": "VARCHAR2",
+                "data_length": 25,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "Y",
+                "primary_key": "NO"
+            }
+        ],
+        "REGISTRATIONS": [
+            {
+                "column_name": "REGISTRATIONID",
+                "data_type": "NUMBER",
+                "data_length": 22,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "N",
+                "primary_key": "YES"
+            },
+            {
+                "column_name": "MEMBERID",
+                "data_type": "NUMBER",
+                "data_length": 22,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "Y",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "EVENTID",
+                "data_type": "NUMBER",
+                "data_length": 22,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "Y",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "REGISTRATIONDATE",
+                "data_type": "DATE",
+                "data_length": 7,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "N",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "PAYMENTSTATUS",
+                "data_type": "VARCHAR2",
+                "data_length": 20,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "N",
+                "primary_key": "NO"
+            }
+        ],
+        "SALARYVIEW": [
+            {
+                "column_name": "DEPT_NAME",
+                "data_type": "VARCHAR2",
+                "data_length": 20,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "Y",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "AVG_SALARY",
+                "data_type": "NUMBER",
+                "data_length": 22,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "Y",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "MIN_SALARY",
+                "data_type": "NUMBER",
+                "data_length": 22,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "Y",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "MAX_SALARY",
+                "data_type": "NUMBER",
+                "data_length": 22,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "Y",
+                "primary_key": "NO"
+            }
+        ],
+        "SALARY_GRADE": [
+            {
+                "column_name": "ID",
+                "data_type": "NUMBER",
+                "data_length": 22,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "Y",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "MAX_SALARY",
+                "data_type": "NUMBER",
+                "data_length": 22,
+                "data_precision": 8,
+                "data_scale": 0,
+                "nullable": "Y",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "MIN_SALARY",
+                "data_type": "NUMBER",
+                "data_length": 22,
+                "data_precision": 8,
+                "data_scale": 0,
+                "nullable": "Y",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "GRADE",
+                "data_type": "VARCHAR2",
+                "data_length": 2,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "Y",
+                "primary_key": "NO"
+            }
+        ],
+        "STUDENTS": [
+            {
+                "column_name": "ID",
+                "data_type": "NUMBER",
+                "data_length": 22,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "N",
+                "primary_key": "YES"
+            },
+            {
+                "column_name": "NAME",
+                "data_type": "VARCHAR2",
+                "data_length": 100,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "N",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "EMAIL",
+                "data_type": "VARCHAR2",
+                "data_length": 150,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "Y",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "AGE",
+                "data_type": "NUMBER",
+                "data_length": 22,
+                "data_precision": 3,
+                "data_scale": 0,
+                "nullable": "Y",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "CREATED_AT",
+                "data_type": "TIMESTAMP(6)",
+                "data_length": 11,
+                "data_precision": null,
+                "data_scale": 6,
+                "nullable": "Y",
+                "primary_key": "NO"
+            }
+        ],
+        "STUDENT_MARKS": [
+            {
+                "column_name": "ID",
+                "data_type": "NUMBER",
+                "data_length": 22,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "N",
+                "primary_key": "YES"
+            },
+            {
+                "column_name": "NAME",
+                "data_type": "VARCHAR2",
+                "data_length": 22,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "Y",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "MARKS",
+                "data_type": "NUMBER",
+                "data_length": 22,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "Y",
+                "primary_key": "NO"
+            }
+        ],
+        "STUDENT_MARKSHEET": [
+            {
+                "column_name": "STUDENT_ID",
+                "data_type": "NUMBER",
+                "data_length": 22,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "N",
+                "primary_key": "YES"
+            },
+            {
+                "column_name": "STUDENT_NAME",
+                "data_type": "VARCHAR2",
+                "data_length": 50,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "N",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "TOTAL_MARKS",
+                "data_type": "NUMBER",
+                "data_length": 22,
+                "data_precision": 3,
+                "data_scale": 0,
+                "nullable": "Y",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "RESULT",
+                "data_type": "VARCHAR2",
+                "data_length": 2,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "Y",
+                "primary_key": "NO"
+            }
+        ],
+        "STUDENT_MARKSHEET_RAZU": [
+            {
+                "column_name": "STUDENT_ID",
+                "data_type": "NUMBER",
+                "data_length": 22,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "N",
+                "primary_key": "YES"
+            },
+            {
+                "column_name": "STUDENT_NAME",
+                "data_type": "VARCHAR2",
+                "data_length": 50,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "Y",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "TOTAL_MARKS",
+                "data_type": "NUMBER",
+                "data_length": 22,
+                "data_precision": 3,
+                "data_scale": 0,
+                "nullable": "Y",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "RESULT",
+                "data_type": "VARCHAR2",
+                "data_length": 2,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "Y",
+                "primary_key": "NO"
+            }
+        ],
+        "STUDENT_MARKSHEET_SANZANA": [
+            {
+                "column_name": "STUDENT_ID",
+                "data_type": "NUMBER",
+                "data_length": 22,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "N",
+                "primary_key": "YES"
+            },
+            {
+                "column_name": "STUDENT_NAME",
+                "data_type": "VARCHAR2",
+                "data_length": 50,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "Y",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "TOTAL_MARKS",
+                "data_type": "NUMBER",
+                "data_length": 22,
+                "data_precision": 3,
+                "data_scale": 0,
+                "nullable": "Y",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "RESULT",
+                "data_type": "VARCHAR2",
+                "data_length": 2,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "Y",
+                "primary_key": "NO"
+            }
+        ],
+        "TEST1": [
+            {
+                "column_name": "ID",
+                "data_type": "NUMBER",
+                "data_length": 22,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "Y",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "NAME",
+                "data_type": "VARCHAR2",
+                "data_length": 50,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "Y",
+                "primary_key": "NO"
+            }
+        ],
+        "TESTER": [
+            {
+                "column_name": "ID",
+                "data_type": "NUMBER",
+                "data_length": 22,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "Y",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "FIRST_NAME",
+                "data_type": "VARCHAR2",
+                "data_length": 100,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "Y",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "EMAIL",
+                "data_type": "VARCHAR2",
+                "data_length": 50,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "Y",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "LAST_NAME",
+                "data_type": "VARCHAR2",
+                "data_length": 100,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "Y",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "MOOD",
+                "data_type": "VARCHAR2",
+                "data_length": 10,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "Y",
+                "primary_key": "NO"
+            }
+        ],
+        "TESTER2": [
+            {
+                "column_name": "ID",
+                "data_type": "NUMBER",
+                "data_length": 22,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "N",
+                "primary_key": "YES"
+            },
+            {
+                "column_name": "FIRSSTNAME",
+                "data_type": "VARCHAR2",
+                "data_length": 100,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "Y",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "LASTERNAME",
+                "data_type": "VARCHAR2",
+                "data_length": 100,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "Y",
+                "primary_key": "NO"
+            }
+        ],
+        "TESTER3": [
+            {
+                "column_name": "ID",
+                "data_type": "NUMBER",
+                "data_length": 22,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "N",
+                "primary_key": "YES"
+            },
+            {
+                "column_name": "NAME",
+                "data_type": "VARCHAR2",
+                "data_length": 10,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "N",
+                "primary_key": "NO"
+            }
+        ],
+        "TRACK_CHANGES": [
+            {
+                "column_name": "PROD_CODE",
+                "data_type": "NUMBER",
+                "data_length": 22,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "Y",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "OLD_PROD_NAME",
+                "data_type": "VARCHAR2",
+                "data_length": 100,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "Y",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "NEW_PROD_NAME",
+                "data_type": "VARCHAR2",
+                "data_length": 100,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "Y",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "SYS_DATE",
+                "data_type": "DATE",
+                "data_length": 7,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "Y",
+                "primary_key": "NO"
+            }
+        ],
+        "VIEW1": [
+            {
+                "column_name": "ID",
+                "data_type": "NUMBER",
+                "data_length": 22,
+                "data_precision": null,
+                "data_scale": 0,
+                "nullable": "N",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "CAT",
+                "data_type": "VARCHAR2",
+                "data_length": 30,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "Y",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "PRICE",
+                "data_type": "NUMBER",
+                "data_length": 22,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "Y",
+                "primary_key": "NO"
+            }
+        ],
+        "VIEW2": [
+            {
+                "column_name": "ID",
+                "data_type": "UNDEFINED",
+                "data_length": 0,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "Y",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "CAT",
+                "data_type": "UNDEFINED",
+                "data_length": 0,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "Y",
+                "primary_key": "NO"
+            },
+            {
+                "column_name": "PRI",
+                "data_type": "UNDEFINED",
+                "data_length": 0,
+                "data_precision": null,
+                "data_scale": null,
+                "nullable": "Y",
+                "primary_key": "NO"
+            }
+        ]
+    },
+    "relationships": [
+        {
+            "constraint_name": "FK_ACNTS_ACSUBTYPES",
+            "child_table": "ACNTS_RAZU",
+            "child_columns": [
+                "AC_TYPE",
+                "AC_SUB_TYPE"
+            ],
+            "parent_table": "ACSUBTYPES_RAZU",
+            "parent_columns": [
+                "AC_TYPE",
+                "AC_SUB_TYPE"
+            ],
+            "status": "ENABLED",
+            "delete_rule": "NO ACTION"
+        },
+        {
+            "constraint_name": "FK_ACNTS_PRODUCT",
+            "child_table": "ACNTS_RAZU",
+            "child_columns": [
+                "PROD_CODE"
+            ],
+            "parent_table": "PRODUCT_RAZU",
+            "parent_columns": [
+                "PROD_CODE"
+            ],
+            "status": "ENABLED",
+            "delete_rule": "NO ACTION"
+        },
+        {
+            "constraint_name": "ACSUBTYPE_FK",
+            "child_table": "ACSUBTYPES",
+            "child_columns": [
+                "AC_TYPE"
+            ],
+            "parent_table": "ACTYPES",
+            "parent_columns": [
+                "AC_TYPE"
+            ],
+            "status": "ENABLED",
+            "delete_rule": "NO ACTION"
+        },
+        {
+            "constraint_name": "FK_ACSUBTYPES_ACTYPES",
+            "child_table": "ACSUBTYPES_RAZU",
+            "child_columns": [
+                "AC_TYPE"
+            ],
+            "parent_table": "ACTYPES_RAZU",
+            "parent_columns": [
+                "AC_TYPE"
+            ],
+            "status": "ENABLED",
+            "delete_rule": "NO ACTION"
+        },
+        {
+            "constraint_name": "COUNTR_REG_FK",
+            "child_table": "COUNTRIES",
+            "child_columns": [
+                "REGION_ID"
+            ],
+            "parent_table": "REGIONS",
+            "parent_columns": [
+                "REGION_ID"
+            ],
+            "status": "ENABLED",
+            "delete_rule": "CASCADE"
+        },
+        {
+            "constraint_name": "SYS_C00163982",
+            "child_table": "DEPARTMENT",
+            "child_columns": [
+                "LOC_ID"
+            ],
+            "parent_table": "LOCATION",
+            "parent_columns": [
+                "LOC_ID"
+            ],
+            "status": "ENABLED",
+            "delete_rule": "NO ACTION"
+        },
+        {
+            "constraint_name": "DEPT_LOC_FK",
+            "child_table": "DEPARTMENTS",
+            "child_columns": [
+                "LOCATION_ID"
+            ],
+            "parent_table": "LOCATIONS",
+            "parent_columns": [
+                "LOCATION_ID"
+            ],
+            "status": "ENABLED",
+            "delete_rule": "CASCADE"
+        },
+        {
+            "constraint_name": "DEPARTMENT_DENORMS_FK",
+            "child_table": "DEPARTMENT_DENORMS",
+            "child_columns": [
+                "DEPARTMENT_ID"
+            ],
+            "parent_table": "DEPARTMENTS",
+            "parent_columns": [
+                "DEPARTMENT_ID"
+            ],
+            "status": "ENABLED",
+            "delete_rule": "CASCADE"
+        },
+        {
+            "constraint_name": "SYS_C00163992",
+            "child_table": "EMPLOYEE",
+            "child_columns": [
+                "DEPT_ID"
+            ],
+            "parent_table": "DEPARTMENT",
+            "parent_columns": [
+                "DEPT_ID"
+            ],
+            "status": "ENABLED",
+            "delete_rule": "NO ACTION"
+        },
+        {
+            "constraint_name": "EMP_DEPT_FK",
+            "child_table": "EMPLOYEES",
+            "child_columns": [
+                "DEPARTMENT_ID"
+            ],
+            "parent_table": "DEPARTMENTS",
+            "parent_columns": [
+                "DEPARTMENT_ID"
+            ],
+            "status": "ENABLED",
+            "delete_rule": "CASCADE"
+        },
+        {
+            "constraint_name": "EMP_JOB_FK",
+            "child_table": "EMPLOYEES",
+            "child_columns": [
+                "JOB_ID"
+            ],
+            "parent_table": "JOBS",
+            "parent_columns": [
+                "JOB_ID"
+            ],
+            "status": "ENABLED",
+            "delete_rule": "CASCADE"
+        },
+        {
+            "constraint_name": "EMP_MANAGER_FK",
+            "child_table": "EMPLOYEES",
+            "child_columns": [
+                "MANAGER_ID"
+            ],
+            "parent_table": "EMPLOYEES",
+            "parent_columns": [
+                "EMPLOYEE_ID"
+            ],
+            "status": "ENABLED",
+            "delete_rule": "CASCADE"
+        },
+        {
+            "constraint_name": "FK_FUAD_EMP_DEPT",
+            "child_table": "FUAD_EMPLOYEE",
+            "child_columns": [
+                "DEPARTMENT_ID"
+            ],
+            "parent_table": "FUAD_DEPARTMENT",
+            "parent_columns": [
+                "DEPARTMENT_ID"
+            ],
+            "status": "ENABLED",
+            "delete_rule": "NO ACTION"
+        },
+        {
+            "constraint_name": "JHIST_DEPT_FK",
+            "child_table": "JOB_HISTORY",
+            "child_columns": [
+                "DEPARTMENT_ID"
+            ],
+            "parent_table": "DEPARTMENTS",
+            "parent_columns": [
+                "DEPARTMENT_ID"
+            ],
+            "status": "ENABLED",
+            "delete_rule": "CASCADE"
+        },
+        {
+            "constraint_name": "JHIST_EMP_FK",
+            "child_table": "JOB_HISTORY",
+            "child_columns": [
+                "EMPLOYEE_ID"
+            ],
+            "parent_table": "EMPLOYEES",
+            "parent_columns": [
+                "EMPLOYEE_ID"
+            ],
+            "status": "ENABLED",
+            "delete_rule": "CASCADE"
+        },
+        {
+            "constraint_name": "JHIST_JOB_FK",
+            "child_table": "JOB_HISTORY",
+            "child_columns": [
+                "JOB_ID"
+            ],
+            "parent_table": "JOBS",
+            "parent_columns": [
+                "JOB_ID"
+            ],
+            "status": "ENABLED",
+            "delete_rule": "CASCADE"
+        },
+        {
+            "constraint_name": "LOC_C_ID_FK",
+            "child_table": "LOCATIONS",
+            "child_columns": [
+                "COUNTRY_ID"
+            ],
+            "parent_table": "COUNTRIES",
+            "parent_columns": [
+                "COUNTRY_ID"
+            ],
+            "status": "ENABLED",
+            "delete_rule": "CASCADE"
+        },
+        {
+            "constraint_name": "SYS_C00162405",
+            "child_table": "RAG_CHUNKS",
+            "child_columns": [
+                "DOCUMENT_ID"
+            ],
+            "parent_table": "RAG_DOCUMENTS",
+            "parent_columns": [
+                "ID"
+            ],
+            "status": "ENABLED",
+            "delete_rule": "CASCADE"
+        },
+        {
+            "constraint_name": "SYS_C00162406",
+            "child_table": "RAG_CHUNKS",
+            "child_columns": [
+                "USER_ID"
+            ],
+            "parent_table": "RAG_USERS",
+            "parent_columns": [
+                "ID"
+            ],
+            "status": "ENABLED",
+            "delete_rule": "CASCADE"
+        },
+        {
+            "constraint_name": "SYS_C00162412",
+            "child_table": "RAG_CLUSTERS",
+            "child_columns": [
+                "USER_ID"
+            ],
+            "parent_table": "RAG_USERS",
+            "parent_columns": [
+                "ID"
+            ],
+            "status": "ENABLED",
+            "delete_rule": "CASCADE"
+        },
+        {
+            "constraint_name": "SYS_C00162395",
+            "child_table": "RAG_DOCUMENTS",
+            "child_columns": [
+                "USER_ID"
+            ],
+            "parent_table": "RAG_USERS",
+            "parent_columns": [
+                "ID"
+            ],
+            "status": "ENABLED",
+            "delete_rule": "CASCADE"
+        },
+        {
+            "constraint_name": "SYS_C00162385",
+            "child_table": "RAG_SESSIONS",
+            "child_columns": [
+                "USER_ID"
+            ],
+            "parent_table": "RAG_USERS",
+            "parent_columns": [
+                "ID"
+            ],
+            "status": "ENABLED",
+            "delete_rule": "CASCADE"
+        },
+        {
+            "constraint_name": "R_EFKID",
+            "child_table": "REGISTRATIONS",
+            "child_columns": [
+                "EVENTID"
+            ],
+            "parent_table": "EVENTS",
+            "parent_columns": [
+                "EVENTID"
+            ],
+            "status": "ENABLED",
+            "delete_rule": "NO ACTION"
+        },
+        {
+            "constraint_name": "R_MFKID",
+            "child_table": "REGISTRATIONS",
+            "child_columns": [
+                "MEMBERID"
+            ],
+            "parent_table": "MEMBERS",
+            "parent_columns": [
+                "MEMBERID"
+            ],
+            "status": "ENABLED",
+            "delete_rule": "NO ACTION"
+        }
+    ]
+}

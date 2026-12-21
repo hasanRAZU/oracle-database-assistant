@@ -1,6 +1,6 @@
 
 # Oracle Database Configuration
-
+DB_TYPE = "oracle"
 DB_USER = "SIL_INTERN"
 DB_HOST = "172.17.231.30"
 DB_PORT = 1521

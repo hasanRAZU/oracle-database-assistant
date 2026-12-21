@@ -1,5 +1,5 @@
 
-import database
+import database_cli as database
 
 
 def show_menu():
@@ -27,29 +27,20 @@ def main():
         if choice == "1":
             database.test_connection()
 
-
         elif choice == "2":
             database.show_database_info()
-
-
 
         elif choice == "3":
             database.get_schema_metadata()
 
-
         elif choice == "4":
             database.export_schema_metadata()
-
-
 
         elif choice == "5":
             database.generate_ai_schema_context()
 
-
-
         elif choice == "6":
             database.generate_chatgpt_prompt()
-
 
         elif choice == "7":
             print("\nExiting Oracle Database Assistant.")

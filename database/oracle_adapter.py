@@ -1,9 +1,99 @@
+from logging.handlers import RotatingFileHandler
+
+import logging
+import time
+
+import uuid
+
 import re
 import keyring
 import oracledb
+import threading
+import base64
+
+from functools import wraps
 
 import config
 from database.base import DatabaseAdapter
+
+import sqlglot
+from sqlglot import exp
+
+# SQL execution audit logger with automatic rotation
+sql_logger = logging.getLogger("OracleSQLAudit")
+
+sql_logger.setLevel(logging.INFO)
+sql_logger.propagate = False
+
+# Prevent duplicate handlers.
+if not sql_logger.handlers:
+
+    audit_handler = RotatingFileHandler(
+        filename="oracle_sql_audit.log",
+        maxBytes=20 * 1024 * 1024,  # 20 MB
+        backupCount=5,
+        encoding="utf-8"
+    )
+
+    audit_formatter = logging.Formatter(
+        "%(asctime)s | %(levelname)s | %(message)s"
+    )
+
+    audit_handler.setFormatter(audit_formatter)
+    sql_logger.addHandler(audit_handler)
+
+def with_pooled_connection(method):
+    """
+    Acquire a connection from the Oracle pool for each operation.
+    Always release the connection after the operation finishes.
+    """
+
+    @wraps(method)
+    def wrapper(self, *args, **kwargs):
+
+        connection = None
+        pool = None
+
+        try:
+            pool = self._get_pool()
+            connection = pool.acquire()
+
+            # Set Oracle database call timeout to 240 seconds.
+            connection.call_timeout = 240000
+
+            self._local.connection = connection
+
+            return method(self, *args, **kwargs)
+
+        except oracledb.DatabaseError as error:
+
+            error_details = error.args[0] if error.args else error
+
+            raise RuntimeError(
+                f"Oracle database operation failed: {error_details}"
+            ) from error
+
+
+        finally:
+
+            self._local.connection = None
+
+            if connection is not None and pool is not None:
+
+                try:
+
+                    # Reset timeout before returning connection to pool.
+
+                    connection.call_timeout = 0
+
+                    pool.release(connection)
+
+
+                except oracledb.DatabaseError as error:
+
+                    print(f"Warning: Failed to release Oracle connection: {error}")
+
+    return wrapper
 
 
 SERVICE_NAME = "OracleDatabaseAssistant"
@@ -12,49 +102,115 @@ SERVICE_NAME = "OracleDatabaseAssistant"
 class OracleAdapter(DatabaseAdapter):
 
     def __init__(self):
-        self.connection = None
+        self.pool = None
+        self._local = threading.local()
+        self._pool_lock = threading.Lock()
+
+        # SQL execution statistics
+        self._stats_lock = threading.Lock()
+
+        self._sql_stats = {
+            "total_executions": 0,
+            "successful_executions": 0,
+            "failed_executions": 0,
+            "total_execution_time_ms": 0.0,
+            "slowest_execution_ms": 0.0,
+            "total_rows_returned": 0
+        }
+
+    def _get_pool(self):
+        """
+        Create the Oracle connection pool safely.
+
+        The lock ensures that only one thread can initialize
+        the pool at a time.
+        """
+
+        if self.pool is None:
+
+            with self._pool_lock:
+
+                # Check again after acquiring the lock.
+                if self.pool is None:
+
+                    password = keyring.get_password(
+                        SERVICE_NAME,
+                        config.DB_USER
+                    )
+
+                    if not password:
+                        raise ValueError(
+                            "Oracle password not found in Windows Credential Manager."
+                        )
+
+                    dsn = oracledb.makedsn(
+                        config.DB_HOST,
+                        config.DB_PORT,
+                        service_name=config.DB_SERVICE
+                    )
+
+                    self.pool = oracledb.create_pool(
+                        user=config.DB_USER,
+                        password=password,
+                        dsn=dsn,
+                        min=1,
+                        max=5,
+                        increment=1
+                    )
+
+        return self.pool
 
     def connect(self):
-        """Establish Oracle database connection."""
+        """
+        Return the connection acquired for the current operation.
+        """
 
-        if self.connection is not None:
-            try:
-                self.connection.ping()
-                return self.connection
-            except oracledb.Error:
-                self.connection = None
-
-        password = keyring.get_password(
-            SERVICE_NAME,
-            config.DB_USER
+        connection = getattr(
+            self._local,
+            "connection",
+            None
         )
 
-        if not password:
-            raise ValueError(
-                "Oracle password not found in Windows Credential Manager."
+        if connection is None:
+            raise RuntimeError(
+                "No active database connection. "
+                "Use a decorated adapter method."
             )
 
-        dsn = oracledb.makedsn(
-            config.DB_HOST,
-            config.DB_PORT,
-            service_name=config.DB_SERVICE
-        )
-
-        self.connection = oracledb.connect(
-            user=config.DB_USER,
-            password=password,
-            dsn=dsn
-        )
-
-        return self.connection
+        return connection
 
     def close(self):
-        """Close Oracle database connection."""
+        """Close the Oracle connection pool."""
 
-        if self.connection is not None:
-            self.connection.close()
-            self.connection = None
+        if self.pool is not None:
+            self.pool.close(force=True)
+            self.pool = None
 
+
+    def _convert_oracle_value(self, value):
+        """
+        Convert Oracle-specific values into JSON-compatible Python values.
+        """
+
+        if isinstance(value, oracledb.LOB):
+
+            lob_data = value.read()
+
+            if isinstance(lob_data, bytes):
+                return {
+                    "type": "BLOB",
+                    "encoding": "base64",
+                    "data": base64.b64encode(lob_data).decode("ascii")
+                }
+
+            return lob_data
+
+        return value
+
+
+
+
+    @with_pooled_connection
     def get_database_info(self) -> dict:
 
         with self.connect().cursor() as cursor:
@@ -77,6 +233,7 @@ class OracleAdapter(DatabaseAdapter):
                 "server_date": str(row[3])
             }
 
+    @with_pooled_connection
     def list_tables(self) -> list:
 
         with self.connect().cursor() as cursor:
@@ -92,6 +249,7 @@ class OracleAdapter(DatabaseAdapter):
                 for row in cursor.fetchall()
             ]
 
+    @with_pooled_connection
     def list_views(self) -> list:
 
         with self.connect().cursor() as cursor:
@@ -110,6 +268,7 @@ class OracleAdapter(DatabaseAdapter):
                 for row in cursor.fetchall()
             ]
 
+    @with_pooled_connection
     def get_table_structure(self, table_name: str) -> list:
 
         table_name = table_name.strip().upper()
@@ -141,6 +300,7 @@ class OracleAdapter(DatabaseAdapter):
                 for row in cursor.fetchall()
             ]
 
+    @with_pooled_connection
     def get_table_relationships(self, table_name: str) -> list:
 
         table_name = table_name.strip().upper()
@@ -185,6 +345,7 @@ class OracleAdapter(DatabaseAdapter):
                 for row in cursor.fetchall()
             ]
 
+    @with_pooled_connection
     def search_schema(self, keyword: str) -> list:
 
         keywords = keyword.strip().upper().split()
@@ -229,16 +390,30 @@ class OracleAdapter(DatabaseAdapter):
                 for row in cursor.fetchall()
             ]
 
+    @with_pooled_connection
     def get_schema_context(self, table_names: list[str]) -> dict:
+        """
+        Retrieve live Oracle schema metadata for selected tables and views.
+
+        Includes:
+        - Object types
+        - Column definitions
+        - Primary key and unique constraint membership
+        - Complete constraint definitions
+        - Grouped foreign-key relationships
+        - View definitions
+        """
 
         if not table_names:
             raise ValueError("Provide at least one table or view name.")
 
-        table_names = list(dict.fromkeys(
-            name.strip().upper()
-            for name in table_names
-            if name and name.strip()
-        ))
+        table_names = list(
+            dict.fromkeys(
+                name.strip().upper()
+                    for name in table_names
+                    if name and name.strip()
+            )
+        )
 
         if not table_names:
             raise ValueError("No valid object names provided.")
@@ -246,6 +421,7 @@ class OracleAdapter(DatabaseAdapter):
         if len(table_names) > 20:
             raise ValueError("Maximum 20 objects per request.")
 
+        # Build safe bind-variable placeholders.
         placeholders = []
         parameters = {}
 
@@ -258,13 +434,17 @@ class OracleAdapter(DatabaseAdapter):
 
         with self.connect().cursor() as cursor:
 
-            # Object types.
-            cursor.execute(f"""
+            # --------------------------------------------------
+            # 1. Retrieve object types.
+            # --------------------------------------------------
+            cursor.execute(
+                f"""
                 SELECT OBJECT_NAME, OBJECT_TYPE
                 FROM USER_OBJECTS
                 WHERE OBJECT_NAME IN ({in_clause})
                   AND OBJECT_TYPE IN ('TABLE', 'VIEW')
-            """, parameters)
+            """, parameters
+            )
 
             object_types = {
                 row[0]: row[1]
@@ -281,45 +461,29 @@ class OracleAdapter(DatabaseAdapter):
                     "Objects not found: " + ", ".join(missing)
                 )
 
-            # Columns, primary keys and unique keys.
-            cursor.execute(f"""
+            # --------------------------------------------------
+            # 2. Retrieve column definitions.
+            # --------------------------------------------------
+            cursor.execute(
+                f"""
                 SELECT
-                    c.TABLE_NAME,
-                    c.COLUMN_NAME,
-                    c.DATA_TYPE,
-                    c.DATA_LENGTH,
-                    c.DATA_PRECISION,
-                    c.DATA_SCALE,
-                    c.NULLABLE,
+                    TABLE_NAME,
+                    COLUMN_NAME,
+                    DATA_TYPE,
+                    DATA_LENGTH,
+                    DATA_PRECISION,
+                    DATA_SCALE,
+                    NULLABLE
+                FROM USER_TAB_COLUMNS
+                WHERE TABLE_NAME IN ({in_clause})
+                ORDER BY TABLE_NAME, COLUMN_ID
+            """, parameters
+            )
 
-                    CASE WHEN EXISTS (
-                        SELECT 1
-                        FROM USER_CONSTRAINTS pk
-                        JOIN USER_CONS_COLUMNS pkc
-                            ON pkc.CONSTRAINT_NAME = pk.CONSTRAINT_NAME
-                           AND pkc.TABLE_NAME = pk.TABLE_NAME
-                        WHERE pk.TABLE_NAME = c.TABLE_NAME
-                          AND pk.CONSTRAINT_TYPE = 'P'
-                          AND pkc.COLUMN_NAME = c.COLUMN_NAME
-                    ) THEN 'YES' ELSE 'NO' END,
-
-                    CASE WHEN EXISTS (
-                        SELECT 1
-                        FROM USER_CONSTRAINTS uc
-                        JOIN USER_CONS_COLUMNS ucc
-                            ON ucc.CONSTRAINT_NAME = uc.CONSTRAINT_NAME
-                           AND ucc.TABLE_NAME = uc.TABLE_NAME
-                        WHERE uc.TABLE_NAME = c.TABLE_NAME
-                          AND uc.CONSTRAINT_TYPE = 'U'
-                          AND ucc.COLUMN_NAME = c.COLUMN_NAME
-                    ) THEN 'YES' ELSE 'NO' END
-
-                FROM USER_TAB_COLUMNS c
-                WHERE c.TABLE_NAME IN ({in_clause})
-                ORDER BY c.TABLE_NAME, c.COLUMN_ID
-            """, parameters)
-
-            tables = {name: [] for name in table_names}
+            tables = {
+                name: []
+                for name in table_names
+            }
 
             for row in cursor.fetchall():
                 tables[row[0]].append({
@@ -329,62 +493,156 @@ class OracleAdapter(DatabaseAdapter):
                     "data_precision": row[4],
                     "data_scale": row[5],
                     "nullable": row[6],
-                    "primary_key": row[7],
-                    "unique_key": row[8]
+                    "primary_key": "NO",
+                    "unique_key": "NO"
                 })
 
-            # Foreign-key relationships.
-            cursor.execute(f"""
+            # --------------------------------------------------
+            # 3. Retrieve complete constraints.
+            #
+            # P = Primary Key
+            # U = Unique
+            # R = Foreign Key
+            #
+            # Each constraint is returned as one grouped object.
+            # --------------------------------------------------
+            cursor.execute(
+                f"""
                 SELECT
-                    fk.CONSTRAINT_NAME,
-                    fk.TABLE_NAME,
-                    fkc.COLUMN_NAME,
-                    pk.TABLE_NAME,
-                    pkc.COLUMN_NAME,
-                    fkc.POSITION
-                FROM USER_CONSTRAINTS fk
-                JOIN USER_CONS_COLUMNS fkc
-                    ON fkc.CONSTRAINT_NAME = fk.CONSTRAINT_NAME
-                   AND fkc.TABLE_NAME = fk.TABLE_NAME
-                JOIN USER_CONSTRAINTS pk
-                    ON pk.CONSTRAINT_NAME = fk.R_CONSTRAINT_NAME
-                JOIN USER_CONS_COLUMNS pkc
-                    ON pkc.CONSTRAINT_NAME = pk.CONSTRAINT_NAME
-                   AND pkc.TABLE_NAME = pk.TABLE_NAME
-                   AND pkc.POSITION = fkc.POSITION
-                WHERE fk.CONSTRAINT_TYPE = 'R'
-                  AND (
-                      fk.TABLE_NAME IN ({in_clause})
-                      OR pk.TABLE_NAME IN ({in_clause})
-                  )
-                ORDER BY fk.TABLE_NAME, fk.CONSTRAINT_NAME, fkc.POSITION
-            """, parameters)
+                    c.CONSTRAINT_NAME,
+                    c.TABLE_NAME,
+                    c.CONSTRAINT_TYPE,
+                    cc.COLUMN_NAME,
+                    cc.POSITION,
+                    rc.TABLE_NAME AS REFERENCED_TABLE,
+                    rcc.COLUMN_NAME AS REFERENCED_COLUMN
 
+                FROM USER_CONSTRAINTS c
+
+                JOIN USER_CONS_COLUMNS cc
+                    ON cc.CONSTRAINT_NAME = c.CONSTRAINT_NAME
+                   AND cc.TABLE_NAME = c.TABLE_NAME
+
+                LEFT JOIN USER_CONSTRAINTS rc
+                    ON c.CONSTRAINT_TYPE = 'R'
+                   AND rc.CONSTRAINT_NAME = c.R_CONSTRAINT_NAME
+
+                LEFT JOIN USER_CONS_COLUMNS rcc
+                    ON rcc.CONSTRAINT_NAME = rc.CONSTRAINT_NAME
+                   AND rcc.TABLE_NAME = rc.TABLE_NAME
+                   AND rcc.POSITION = cc.POSITION
+
+                WHERE c.CONSTRAINT_TYPE IN ('P', 'U', 'R')
+                  AND (
+                      c.TABLE_NAME IN ({in_clause})
+                  )
+
+                ORDER BY
+                    c.TABLE_NAME,
+                    c.CONSTRAINT_NAME,
+                    cc.POSITION
+            """, parameters
+            )
+
+            constraint_map = {}
+
+            constraint_type_names = {
+                "P": "PRIMARY KEY",
+                "U": "UNIQUE",
+                "R": "FOREIGN KEY"
+            }
+
+            for row in cursor.fetchall():
+
+                constraint_name = row[0]
+                table_name = row[1]
+                constraint_type = row[2]
+                column_name = row[3]
+                position = row[4]
+                referenced_table = row[5]
+                referenced_column = row[6]
+
+                key = (table_name, constraint_name)
+
+                if key not in constraint_map:
+                    constraint_map[key] = {
+                        "constraint_name": constraint_name,
+                        "constraint_type": constraint_type_names[
+                            constraint_type
+                        ],
+                        "table_name": table_name,
+                        "columns": [],
+                        "referenced_table": referenced_table,
+                        "referenced_columns": []
+                    }
+
+                constraint = constraint_map[key]
+
+                constraint["columns"].append({
+                    "column_name": column_name,
+                    "position": position
+                })
+
+                if constraint_type == "R":
+                    constraint["referenced_columns"].append({
+                        "column_name": referenced_column,
+                        "position": position
+                    })
+
+            constraints = list(constraint_map.values())
+
+            # --------------------------------------------------
+            # 4. Set column-level PK and unique membership flags.
+            #
+            # YES means the column participates in a constraint.
+            # It does not necessarily mean the column is
+            # individually unique.
+            # --------------------------------------------------
+            for constraint in constraints:
+
+                table_name = constraint["table_name"]
+                constraint_type = constraint["constraint_type"]
+
+                for column_info in constraint["columns"]:
+
+                    column_name = column_info["column_name"]
+
+                    for column in tables.get(table_name, []):
+
+                        if column["column_name"] == column_name:
+
+                            if constraint_type == "PRIMARY KEY":
+                                column["primary_key"] = "YES"
+
+                            elif constraint_type == "UNIQUE":
+                                column["unique_key"] = "YES"
+
+            # --------------------------------------------------
+            # 5. Build grouped foreign-key relationships.
+            # --------------------------------------------------
             relationships = [
-                {
-                    "constraint_name": row[0],
-                    "child_table": row[1],
-                    "child_column": row[2],
-                    "parent_table": row[3],
-                    "parent_column": row[4],
-                    "position": row[5]
-                }
-                for row in cursor.fetchall()
+                constraint
+                for constraint in constraints
+                if constraint["constraint_type"] == "FOREIGN KEY"
             ]
 
-            # View definitions.
+            # --------------------------------------------------
+            # 6. Retrieve view definitions.
+            # --------------------------------------------------
             view_definitions = {}
 
             for name, object_type in object_types.items():
 
                 if object_type == "VIEW":
 
-                    cursor.execute("""
+                    cursor.execute(
+                        """
                         SELECT DBMS_METADATA.GET_DDL(
-                            'VIEW', :view_name, USER
-                        )
+                                       'VIEW', :view_name, USER
+                               )
                         FROM DUAL
-                    """, {"view_name": name})
+                                   """, {"view_name": name}
+                    )
 
                     result = cursor.fetchone()[0]
 
@@ -393,13 +651,18 @@ class OracleAdapter(DatabaseAdapter):
 
                     view_definitions[name] = result
 
+            # --------------------------------------------------
+            # 7. Return complete schema context.
+            # --------------------------------------------------
             return {
                 "object_types": object_types,
                 "tables": tables,
+                "constraints": constraints,
                 "relationships": relationships,
                 "view_definitions": view_definitions
             }
 
+    @with_pooled_connection
     def get_view_definition(self, view_name: str) -> dict:
 
         view_name = view_name.strip().upper()
@@ -428,57 +691,322 @@ class OracleAdapter(DatabaseAdapter):
                 "definition": definition
             }
 
+    def _update_sql_statistics(self, success, execution_time, rows=0):
+        """
+        Update SQL execution statistics safely across threads.
+        """
+
+        with self._stats_lock:
+            self._sql_stats["total_executions"] += 1
+
+            if success:
+                self._sql_stats["successful_executions"] += 1
+                self._sql_stats["total_rows_returned"] += rows
+            else:
+                self._sql_stats["failed_executions"] += 1
+
+            self._sql_stats["total_execution_time_ms"] += execution_time
+
+            self._sql_stats["slowest_execution_ms"] = max(
+                self._sql_stats["slowest_execution_ms"],
+                execution_time
+            )
+
+
+    @with_pooled_connection
     def execute_readonly_sql(self, sql: str) -> list:
         """
-        Execute read-only SQL.
+        Execute one read-only Oracle SELECT statement.
 
-        Uses Oracle read-only transaction mode.
+        Uses SQLGlot for SQL validation and Oracle read-only
+        transaction mode as an additional safeguard.
         """
+
+        if not isinstance(sql, str) or not sql.strip():
+            raise ValueError("SQL query cannot be empty.")
 
         sql = sql.strip()
 
-        if not re.match(r"^(SELECT|WITH)\b", sql, re.IGNORECASE):
-            raise ValueError("Only SELECT and WITH queries are allowed.")
+        # 1. Parse SQL using the Oracle dialect.
+        try:
+            statements = sqlglot.parse(sql, read="oracle")
+        except Exception as error:
+            raise ValueError(f"Invalid Oracle SQL: {error}")
 
-        forbidden = [
-            ";", "--", "/*", "*/",
-            "INSERT", "UPDATE", "DELETE",
-            "MERGE", "DROP", "ALTER",
-            "TRUNCATE", "CREATE", "GRANT",
-            "REVOKE", "COMMIT", "ROLLBACK",
-            "EXECUTE", "DBMS_", "UTL_"
-        ]
+        # 2. Allow exactly one SQL statement.
+        if len(statements) != 1 or statements[0] is None:
+            raise ValueError("Only one SQL statement is allowed.")
 
-        for keyword in forbidden:
-            if keyword in sql.upper():
-                raise ValueError(
-                    f"Query contains a forbidden token: {keyword}"
-                )
+        parsed_sql = statements[0]
 
-        if re.search(r"\bFOR\s+UPDATE\b", sql, re.IGNORECASE):
+        # 3. Only SELECT statements are allowed.
+        # WITH ... SELECT is also represented as a SELECT AST.
+        if not isinstance(parsed_sql, exp.Select):
+            raise ValueError(
+                "Only SELECT and WITH ... SELECT queries are allowed."
+            )
+
+        # 4. Reject locking SELECT statements.
+        if any(node.__class__.__name__ == "Lock" for node in parsed_sql.walk()):
             raise ValueError("SELECT FOR UPDATE is not allowed.")
 
+        # 5. Block common dangerous Oracle packages.
+        # This is an additional safeguard, not a complete security boundary.
+        forbidden_packages = [
+            "DBMS_",
+            "UTL_",
+            "HTTPURITYPE",
+            "JAVA_",
+        ]
+
+        sql_upper = sql.upper()
+
+        for package in forbidden_packages:
+            if package in sql_upper:
+                raise ValueError(
+                    f"Query contains a restricted Oracle package: {package}"
+                )
+
+        # 6. Execute using the active pooled connection.
         connection = self.connect()
 
+        # Retrieve Oracle session information.
+        database_user = connection.username
+
+        with connection.cursor() as audit_cursor:
+            audit_cursor.execute(
+                """
+                SELECT SYS_CONTEXT('USERENV', 'DB_NAME')
+                FROM DUAL
+                                 """
+            )
+            database_name = audit_cursor.fetchone()[0]
+
+        execution_id = str(uuid.uuid4())
+        start_time = time.perf_counter()
+
         try:
+            # Clear any previous transaction.
             connection.rollback()
 
             with connection.cursor() as cursor:
 
                 cursor.execute("SET TRANSACTION READ ONLY")
+
                 cursor.execute(sql)
+
+                if cursor.description is None:
+                    raise ValueError(
+                        "The query did not return a result set."
+                    )
 
                 columns = [
                     description[0]
                     for description in cursor.description
                 ]
 
-                rows = cursor.fetchmany(1000)
+                rows = cursor.fetchmany(1001)
 
-                return [
-                    dict(zip(columns, row))
+                truncated = len(rows) > 1000
+                rows = rows[:1000]
+
+                result = [
+                    {
+                        column: self._convert_oracle_value(value)
+                        for column, value in zip(columns, row)
+                    }
                     for row in rows
                 ]
 
+                execution_time = (time.perf_counter() - start_time) * 1000
+                self._update_sql_statistics(
+                    success=True,
+                    execution_time=execution_time,
+                    rows=len(result)
+                )
+
+                sql_logger.info(
+                    "SQL execution SUCCESS | "
+                    "Execution ID: %s | "
+                    "Database: %s | "
+                    "User: %s | "
+                    "Duration: %.2f ms | "
+                    "Rows: %d | "
+                    "Truncated: %s | "
+                    "SQL: %s",
+                    execution_id,
+                    database_name,
+                    database_user,
+                    execution_time,
+                    len(result),
+                    truncated,
+                    sql
+                )
+
+                return {
+                    "columns": columns,
+                    "rows": result,
+                    "row_count": len(result),
+                    "truncated": truncated,
+                    "max_rows": 1000
+                }
+
+        except oracledb.DatabaseError as error:
+
+            error_details = error.args[0] if error.args else error
+
+            oracle_error_code = getattr(
+                error_details,
+                "code",
+                None
+            )
+
+            oracle_error_message = getattr(
+                error_details,
+                "message",
+                str(error_details)
+            )
+
+            execution_time = (time.perf_counter() - start_time) * 1000
+            self._update_sql_statistics(
+                success=False,
+                execution_time=execution_time
+            )
+
+            sql_logger.error(
+                "SQL execution FAILED | "
+                "Execution ID: %s | "
+                "Database: %s | "
+                "User: %s | "
+                "Duration: %.2f ms | "
+                "Oracle Error Code: %s | "
+                "Error Message: %s | "
+                "SQL: %s",
+                execution_id,
+                database_name,
+                database_user,
+                execution_time,
+                oracle_error_code,
+                oracle_error_message,
+                sql
+            )
+
+            error_details = error.args[0] if error.args else error
+
+            raise ValueError(
+                f"Oracle SQL execution error: {error_details}"
+            ) from error
+
         finally:
             connection.rollback()
+
+
+def _convert_oracle_value(self, value):
+    """
+    Convert Oracle-specific values into JSON-compatible Python values.
+    """
+
+    if isinstance(value, oracledb.LOB):
+
+        lob_data = value.read()
+
+        if isinstance(lob_data, bytes):
+            return {
+                "type": "BLOB",
+                "encoding": "base64",
+                "data": base64.b64encode(lob_data).decode("ascii")
+            }
+
+        return lob_data
+
+    return value
+
+    def get_sql_execution_statistics(self):
+        """
+        Return SQL execution statistics.
+        """
+
+        with self._stats_lock:
+            stats = self._sql_stats.copy()
+
+        total = stats["total_executions"]
+
+        average_time = (
+            stats["total_execution_time_ms"] / total
+            if total > 0
+            else 0
+        )
+
+        return {
+            **stats,
+            "average_execution_time_ms": round(average_time, 2),
+            "total_execution_time_ms": round(
+                stats["total_execution_time_ms"], 2
+            )
+        }
+
+    def _validate_sql_objects(self, sql):
+        """
+        Validate referenced tables and columns against live Oracle metadata.
+
+        This is an additional validation layer. SQLGlot parsing and
+        Oracle database validation remain in place.
+        """
+
+        try:
+            parsed = sqlglot.parse_one(sql, read="oracle")
+
+            tables = {
+                table.name.upper()
+                for table in parsed.find_all(exp.Table)
+                if table.name
+            }
+
+            connection = self.connect()
+
+            if not tables:
+                return
+
+            placeholders = ", ".join(
+                f":{index + 1}"
+                for index in range(len(tables))
+            )
+
+            query = f"""
+                SELECT TABLE_NAME
+                FROM USER_TABLES
+                WHERE TABLE_NAME IN ({placeholders})
+
+                UNION
+
+                SELECT VIEW_NAME AS TABLE_NAME
+                FROM USER_VIEWS
+                WHERE VIEW_NAME IN ({placeholders})
+            """
+
+            table_names = list(tables)
+
+            bind_values = table_names + table_names
+
+            with connection.cursor() as cursor:
+                cursor.execute(query, bind_values)
+
+                existing_tables = {
+                    row[0]
+                    for row in cursor.fetchall()
+                }
+
+            missing_tables = tables - existing_tables
+
+            if missing_tables:
+                raise ValueError(
+                    f"Unknown tables or views: {', '.join(sorted(missing_tables))}"
+                )
+
+        except ValueError:
+            raise
+
+        except Exception as error:
+            raise ValueError(
+                f"SQL object validation failed: {error}"
+            ) from error

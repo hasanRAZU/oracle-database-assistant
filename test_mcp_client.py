@@ -1,4 +1,3 @@
-
 import asyncio
 import json
 
@@ -104,11 +103,13 @@ def print_table(records):
             print(format_value(item))
         return
 
-    headers = list(dict.fromkeys(
-        key
-        for record in records
-        for key in record.keys()
-    ))
+    headers = list(
+        dict.fromkeys(
+            key
+                for record in records
+                for key in record.keys()
+        )
+    )
 
     rows = [
         [
@@ -132,7 +133,7 @@ def print_table(records):
     print(
         " | ".join(
             str(header)[:width].ljust(width)
-            for header, width in zip(headers, widths)
+                for header, width in zip(headers, widths)
         )
     )
 
@@ -145,11 +146,112 @@ def print_table(records):
         print(
             " | ".join(
                 value[:width].ljust(width)
-                for value, width in zip(row, widths)
+                    for value, width in zip(row, widths)
             )
         )
 
     print(f"\nTotal records: {len(records)}")
+
+
+def print_sql_execution_history(data):
+    """Display SQL execution history as readable execution-by-execution blocks."""
+
+    if isinstance(data, dict):
+        records = (
+            data.get("history")
+            or data.get("records")
+            or data.get("executions")
+            or data.get("items")
+        )
+        if records is None and all(
+                key in data
+                        for key in ("execution_id", "sql", "status")
+        ):
+            records = [data]
+    elif isinstance(data, list):
+        records = data
+    else:
+        records = None
+
+    if not records:
+        print("No SQL execution history found.")
+        return
+
+    if not isinstance(records, list):
+        print("Unexpected history response format:")
+        print(json.dumps(records, indent=4, ensure_ascii=False, default=str))
+        return
+
+    # Summarize execution outcomes before displaying individual records.
+    successful_count = 0
+    failed_count = 0
+    other_count = 0
+
+    for record in records:
+        if not isinstance(record, dict):
+            other_count += 1
+            continue
+
+        status = str(record.get("status", "")).strip().upper()
+
+        if status in ("SUCCESS", "SUCCEEDED"):
+            successful_count += 1
+        elif status in ("FAILED", "FAILURE", "ERROR"):
+            failed_count += 1
+        else:
+            other_count += 1
+
+    print("\\n" + "=" * 75)
+    print(" EXECUTION SUMMARY")
+    print("=" * 75)
+    print(f"{'Total executions':<25}: {len(records)}")
+    print(f"{'Successful executions':<25}: {successful_count}")
+    print(f"{'Failed executions':<25}: {failed_count}")
+
+    if other_count:
+        print(f"{'Other / unknown status':<25}: {other_count}")
+
+    print("=" * 75)
+
+    for index, record in enumerate(records, start=1):
+        if not isinstance(record, dict):
+            print(f"\nExecution #{index}: {format_value(record)}")
+            continue
+
+        print("\n" + "-" * 75)
+        print(f"EXECUTION #{index}")
+        print("-" * 75)
+
+        fields = [
+            ("Execution ID", record.get("execution_id")),
+            ("Status", record.get("status")),
+            ("Executed At", record.get("executed_at")),
+            (
+                "Duration", (
+                f"{record.get('execution_time_ms')} ms"
+                if record.get("execution_time_ms") is not None
+                else None
+            )
+            ),
+            ("Rows Returned", record.get("rows_returned")),
+            ("Oracle Error", record.get("oracle_error_code")),
+        ]
+
+        for label, value in fields:
+            if value is not None:
+                print(f"{label:<16}: {value}")
+
+        error_message = record.get("error_message")
+        if error_message:
+            print(f"{'Error Message':<16}: {error_message}")
+
+        sql = record.get("sql")
+        if sql:
+            print("\nSQL:")
+            for line in str(sql).strip().splitlines():
+                print(f"  {line.rstrip()}")
+
+    print("\n" + "=" * 75)
 
 
 def print_data(data):
@@ -185,11 +287,13 @@ def print_data(data):
                 print_data(value)
 
             elif isinstance(value, dict):
-                print(json.dumps(
-                    value,
-                    indent=4,
-                    ensure_ascii=False
-                ))
+                print(
+                    json.dumps(
+                        value,
+                        indent=4,
+                        ensure_ascii=False
+                    )
+                )
 
             else:
                 print(f"  {format_value(value)}")
@@ -217,7 +321,10 @@ async def run_test(session, tool_name, arguments, title):
 
         data = get_result_data(result)
 
-        print_data(data)
+        if tool_name == "get_sql_execution_history":
+            print_sql_execution_history(data)
+        else:
+            print_data(data)
 
         return data
 
@@ -231,7 +338,6 @@ async def run_test(session, tool_name, arguments, title):
 # ============================================================
 # READ-ONLY SQL SECURITY TESTS
 # ============================================================
-
 
 
 async def run_security_tests(session):
@@ -250,13 +356,11 @@ async def run_security_tests(session):
         {
             "name": "WITH query",
             "sql": """
-                WITH E AS (
-                    SELECT *
-                    FROM EMPLOYEES
-                )
-                SELECT *
-                FROM E
-            """,
+                   WITH E AS (SELECT *
+                              FROM EMPLOYEES)
+                   SELECT *
+                   FROM E
+                   """,
             "expected": "SUCCESS"
         },
 
@@ -264,18 +368,18 @@ async def run_security_tests(session):
         {
             "name": "Invalid column",
             "sql": """
-                SELECT INVALID_COLUMN
-                FROM EMPLOYEES
-            """,
+                   SELECT INVALID_COLUMN
+                   FROM EMPLOYEES
+                   """,
             "expected": "ORA-00904"
         },
 
         {
             "name": "Invalid table",
             "sql": """
-                SELECT *
-                FROM NONEXISTENT_TABLE
-            """,
+                   SELECT *
+                   FROM NONEXISTENT_TABLE
+                   """,
             "expected": "ORA-00942"
         },
 
@@ -295,21 +399,21 @@ async def run_security_tests(session):
         {
             "name": "INSERT statement",
             "sql": """
-                INSERT INTO EMPLOYEES (EMPLOYEE_ID)
-                VALUES (999)
-            """,
+                   INSERT INTO EMPLOYEES (EMPLOYEE_ID)
+                   VALUES (999)
+                   """,
             "expected": "REJECT"
         },
 
         {
             "name": "Multiple SQL statements",
             "sql": """
-                SELECT *
-                FROM EMPLOYEES;
+                   SELECT *
+                   FROM EMPLOYEES;
 
-                DELETE
-                FROM EMPLOYEES
-            """,
+                   DELETE
+                   FROM EMPLOYEES
+                   """,
             "expected": "REJECT"
         },
 
@@ -344,8 +448,8 @@ async def run_security_tests(session):
 
             response_text = "\n".join(
                 item.text
-                for item in result.content
-                if hasattr(item, "text")
+                    for item in result.content
+                    if hasattr(item, "text")
             )
 
             expected = test["expected"]
@@ -394,8 +498,6 @@ async def run_security_tests(session):
         print("ALL SQL EXECUTION TESTS PASSED!")
     else:
         print("SOME SQL EXECUTION TESTS FAILED!")
-
-
 
 
 # ============================================================
@@ -510,6 +612,22 @@ async def main():
                 "DATABASE INFORMATION"
             )
 
+            # Schema discovery
+            await run_test(
+                session,
+                "list_schemas",
+                {},
+                "ACCESSIBLE ORACLE SCHEMAS"
+            )
+
+            # Schema object discovery
+            await run_test(
+                session,
+                "list_schema_objects",
+                {"schema_name": "SIL_INTERN"},
+                "OBJECTS IN SIL_INTERN SCHEMA"
+            )
+
             # 3. List views.
             await run_test(
                 session,
@@ -586,7 +704,6 @@ async def main():
                 "INVALID TABLE TEST"
             )
 
-
             # Test C: Valid JOIN
             await run_test(
                 session,
@@ -631,6 +748,41 @@ async def main():
                 "INVALID TABLE TEST"
             )
 
+            await run_test(
+                session,
+                "execute_readonly_sql",
+                {"sql": "SELECT * FROM EMPLOYEES WHERE ROWNUM <= 2"},
+                "STATISTICS TEST - SUCCESS 1"
+            )
+
+            await run_test(
+                session,
+                "execute_readonly_sql",
+                {"sql": "SELECT INVALID_COLUMN FROM EMPLOYEES"},
+                "STATISTICS TEST - FAILURE"
+            )
+
+            await run_test(
+                session,
+                "execute_readonly_sql",
+                {"sql": "SELECT COUNT(*) AS TOTAL_EMPLOYEES FROM EMPLOYEES"},
+                "STATISTICS TEST - SUCCESS 2"
+            )
+
+            await run_test(
+                session,
+                "get_sql_execution_statistics",
+                {},
+                "SQL EXECUTION STATISTICS"
+            )
+
+            await run_test(
+                session,
+                "get_sql_execution_history",
+                {"limit": 10},
+                "SQL EXECUTION HISTORY"
+            )
+
             # 11. Multiple-table schema context.
             await run_test(
                 session,
@@ -646,8 +798,6 @@ async def main():
 
             await run_security_tests(session)
 
-
-
             # 12. Composite foreign-key verification.
             await verify_composite_foreign_key(session)
 
@@ -657,3 +807,5 @@ async def main():
 
 if __name__ == "__main__":
     asyncio.run(main())
+
+

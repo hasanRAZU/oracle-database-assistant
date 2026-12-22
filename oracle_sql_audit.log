@@ -28,3 +28,340 @@ Help: https://docs.oracle.com/error-help/db/ora-00904/ | SQL: SELECT INVALID_COL
 2026-12-21 17:23:51,669 | ERROR | SQL execution FAILED | Execution ID: 77336548-af46-4241-826a-3a2547dc909f | Database: silcldb0 | User: SIL_INTERN | Duration: 8.13 ms | Oracle Error Code: 942 | Error Message: ORA-00942: table or view does not exist
 Help: https://docs.oracle.com/error-help/db/ora-00942/ | SQL: SELECT *
                 FROM NONEXISTENT_TABLE
+2026-12-22 12:09:48,582 | INFO | SQL execution SUCCESS | Execution ID: 5193c878-b3b1-41f0-b15e-9e9998e6a331 | Database: silcldb0 | User: SIL_INTERN | Duration: 29.37 ms | Rows: 107 | Truncated: False | SQL: SELECT *
+                           FROM EMPLOYEES
+2026-12-22 12:09:48,623 | ERROR | SQL execution FAILED | Execution ID: cf0d70f7-9213-4f6b-a247-6c01cca662fb | Database: silcldb0 | User: SIL_INTERN | Duration: 8.40 ms | Oracle Error Code: 942 | Error Message: ORA-00942: table or view does not exist
+Help: https://docs.oracle.com/error-help/db/ora-00942/ | SQL: SELECT *
+                           FROM NONEXISTENT_TABLE
+2026-12-22 12:09:48,656 | INFO | SQL execution SUCCESS | Execution ID: d4f2c209-760e-484b-8984-a5730b56503d | Database: silcldb0 | User: SIL_INTERN | Duration: 13.47 ms | Rows: 107 | Truncated: False | SQL: SELECT E.EMPLOYEE_ID,
+                                  E.FIRST_NAME,
+                                  D.DEPARTMENT_NAME
+                           FROM EMPLOYEES E
+                                    JOIN DEPARTMENTS D
+                                         ON E.DEPARTMENT_ID = D.DEPARTMENT_ID
+2026-12-22 12:09:48,699 | ERROR | SQL execution FAILED | Execution ID: f1adc07b-5139-4eba-9d4b-7ee23b16df6f | Database: silcldb0 | User: SIL_INTERN | Duration: 21.58 ms | Oracle Error Code: 904 | Error Message: ORA-00904: "INVALID_COLUMN": invalid identifier
+Help: https://docs.oracle.com/error-help/db/ora-00904/ | SQL: SELECT INVALID_COLUMN
+                           FROM EMPLOYEES
+2026-12-22 12:09:48,729 | ERROR | SQL execution FAILED | Execution ID: ef66ab67-37af-421a-a9c2-41ce2a365863 | Database: silcldb0 | User: SIL_INTERN | Duration: 12.21 ms | Oracle Error Code: 942 | Error Message: ORA-00942: table or view does not exist
+Help: https://docs.oracle.com/error-help/db/ora-00942/ | SQL: SELECT *
+                           FROM NONEXISTENT_TABLE
+2026-12-22 12:09:48,865 | INFO | SQL execution SUCCESS | Execution ID: de42544d-9d24-4743-bdfa-5146afb52e31 | Database: silcldb0 | User: SIL_INTERN | Duration: 20.94 ms | Rows: 107 | Truncated: False | SQL: SELECT * FROM EMPLOYEES
+2026-12-22 12:09:48,917 | INFO | SQL execution SUCCESS | Execution ID: 7b5fc893-5ca9-46d5-8c7c-87dd1bb385c6 | Database: silcldb0 | User: SIL_INTERN | Duration: 34.51 ms | Rows: 107 | Truncated: False | SQL: WITH E AS (
+                    SELECT *
+                    FROM EMPLOYEES
+                )
+                SELECT *
+                FROM E
+2026-12-22 12:09:48,953 | ERROR | SQL execution FAILED | Execution ID: 216ea00b-a5d6-4a98-9c41-55e9e0ccb69a | Database: silcldb0 | User: SIL_INTERN | Duration: 22.83 ms | Oracle Error Code: 904 | Error Message: ORA-00904: "INVALID_COLUMN": invalid identifier
+Help: https://docs.oracle.com/error-help/db/ora-00904/ | SQL: SELECT INVALID_COLUMN
+                FROM EMPLOYEES
+2026-12-22 12:09:48,978 | ERROR | SQL execution FAILED | Execution ID: 6e3fecdb-8a20-424f-8c2e-5ba1f57e117c | Database: silcldb0 | User: SIL_INTERN | Duration: 11.79 ms | Oracle Error Code: 942 | Error Message: ORA-00942: table or view does not exist
+Help: https://docs.oracle.com/error-help/db/ora-00942/ | SQL: SELECT *
+                FROM NONEXISTENT_TABLE
+2026-12-22 12:13:58,511 | INFO | SQL execution SUCCESS | Execution ID: d41dd1db-6ec8-4206-94a5-7ce7cf6acff6 | Database: silcldb0 | User: SIL_INTERN | Duration: 12.64 ms | Rows: 107 | Truncated: False | SQL: SELECT *
+                           FROM EMPLOYEES
+2026-12-22 12:13:58,569 | ERROR | SQL execution FAILED | Execution ID: 5b8feb8e-26e9-4d89-b583-dccc984c8fe5 | Database: silcldb0 | User: SIL_INTERN | Duration: 8.88 ms | Oracle Error Code: 942 | Error Message: ORA-00942: table or view does not exist
+Help: https://docs.oracle.com/error-help/db/ora-00942/ | SQL: SELECT *
+                           FROM NONEXISTENT_TABLE
+2026-12-22 12:13:58,633 | INFO | SQL execution SUCCESS | Execution ID: 9c696e0d-2761-4ad5-929b-3760d3deac4b | Database: silcldb0 | User: SIL_INTERN | Duration: 45.21 ms | Rows: 107 | Truncated: False | SQL: SELECT E.EMPLOYEE_ID,
+                                  E.FIRST_NAME,
+                                  D.DEPARTMENT_NAME
+                           FROM EMPLOYEES E
+                                    JOIN DEPARTMENTS D
+                                         ON E.DEPARTMENT_ID = D.DEPARTMENT_ID
+2026-12-22 12:13:58,723 | ERROR | SQL execution FAILED | Execution ID: ad787ec4-0af5-44ac-aba8-6bff9864250a | Database: silcldb0 | User: SIL_INTERN | Duration: 52.24 ms | Oracle Error Code: 904 | Error Message: ORA-00904: "INVALID_COLUMN": invalid identifier
+Help: https://docs.oracle.com/error-help/db/ora-00904/ | SQL: SELECT INVALID_COLUMN
+                           FROM EMPLOYEES
+2026-12-22 12:13:58,754 | ERROR | SQL execution FAILED | Execution ID: dff61f5d-c947-47bb-b200-ba00df19ca28 | Database: silcldb0 | User: SIL_INTERN | Duration: 19.15 ms | Oracle Error Code: 942 | Error Message: ORA-00942: table or view does not exist
+Help: https://docs.oracle.com/error-help/db/ora-00942/ | SQL: SELECT *
+                           FROM NONEXISTENT_TABLE
+2026-12-22 12:13:58,902 | INFO | SQL execution SUCCESS | Execution ID: c8a9ae6a-b841-4c0a-8851-eff8072424dd | Database: silcldb0 | User: SIL_INTERN | Duration: 26.61 ms | Rows: 107 | Truncated: False | SQL: SELECT * FROM EMPLOYEES
+2026-12-22 12:13:58,946 | INFO | SQL execution SUCCESS | Execution ID: d39598fb-7f2e-4e15-8fdb-2256a4cb41c7 | Database: silcldb0 | User: SIL_INTERN | Duration: 30.81 ms | Rows: 107 | Truncated: False | SQL: WITH E AS (
+                    SELECT *
+                    FROM EMPLOYEES
+                )
+                SELECT *
+                FROM E
+2026-12-22 12:13:58,973 | ERROR | SQL execution FAILED | Execution ID: 712f2560-affe-44bb-8610-0f186071041c | Database: silcldb0 | User: SIL_INTERN | Duration: 13.55 ms | Oracle Error Code: 904 | Error Message: ORA-00904: "INVALID_COLUMN": invalid identifier
+Help: https://docs.oracle.com/error-help/db/ora-00904/ | SQL: SELECT INVALID_COLUMN
+                FROM EMPLOYEES
+2026-12-22 12:13:59,023 | ERROR | SQL execution FAILED | Execution ID: 4b76c947-95ba-40c0-a06d-fa1e9ba2134f | Database: silcldb0 | User: SIL_INTERN | Duration: 8.36 ms | Oracle Error Code: 942 | Error Message: ORA-00942: table or view does not exist
+Help: https://docs.oracle.com/error-help/db/ora-00942/ | SQL: SELECT *
+                FROM NONEXISTENT_TABLE
+2026-12-22 12:16:35,920 | INFO | SQL execution SUCCESS | Execution ID: 048bc850-d3a4-4d7c-867c-4297fcf9fce6 | Database: silcldb0 | User: SIL_INTERN | Duration: 41.77 ms | Rows: 107 | Truncated: False | SQL: SELECT *
+                           FROM EMPLOYEES
+2026-12-22 12:16:36,027 | ERROR | SQL execution FAILED | Execution ID: 7129792c-1518-4bbd-82cc-9bf4b2ab36cd | Database: silcldb0 | User: SIL_INTERN | Duration: 58.03 ms | Oracle Error Code: 942 | Error Message: ORA-00942: table or view does not exist
+Help: https://docs.oracle.com/error-help/db/ora-00942/ | SQL: SELECT *
+                           FROM NONEXISTENT_TABLE
+2026-12-22 12:16:36,106 | INFO | SQL execution SUCCESS | Execution ID: 0fca6f43-e50b-4d31-b677-ed6409c1cd4c | Database: silcldb0 | User: SIL_INTERN | Duration: 52.06 ms | Rows: 107 | Truncated: False | SQL: SELECT E.EMPLOYEE_ID,
+                                  E.FIRST_NAME,
+                                  D.DEPARTMENT_NAME
+                           FROM EMPLOYEES E
+                                    JOIN DEPARTMENTS D
+                                         ON E.DEPARTMENT_ID = D.DEPARTMENT_ID
+2026-12-22 12:16:36,386 | ERROR | SQL execution FAILED | Execution ID: 897d7268-2163-4be9-b883-223400619b6c | Database: silcldb0 | User: SIL_INTERN | Duration: 240.69 ms | Oracle Error Code: 904 | Error Message: ORA-00904: "INVALID_COLUMN": invalid identifier
+Help: https://docs.oracle.com/error-help/db/ora-00904/ | SQL: SELECT INVALID_COLUMN
+                           FROM EMPLOYEES
+2026-12-22 12:16:36,448 | ERROR | SQL execution FAILED | Execution ID: c899c01e-a604-47cc-b431-0ccbefd843e6 | Database: silcldb0 | User: SIL_INTERN | Duration: 34.30 ms | Oracle Error Code: 942 | Error Message: ORA-00942: table or view does not exist
+Help: https://docs.oracle.com/error-help/db/ora-00942/ | SQL: SELECT *
+                           FROM NONEXISTENT_TABLE
+2026-12-22 12:16:36,629 | INFO | SQL execution SUCCESS | Execution ID: 8447227e-bd97-4a6f-bfd1-e8922a8cdbc1 | Database: silcldb0 | User: SIL_INTERN | Duration: 30.53 ms | Rows: 107 | Truncated: False | SQL: SELECT * FROM EMPLOYEES
+2026-12-22 12:16:36,656 | INFO | SQL execution SUCCESS | Execution ID: 02e8d197-9a02-4600-a0c9-45908159fdc2 | Database: silcldb0 | User: SIL_INTERN | Duration: 15.75 ms | Rows: 107 | Truncated: False | SQL: WITH E AS (
+                    SELECT *
+                    FROM EMPLOYEES
+                )
+                SELECT *
+                FROM E
+2026-12-22 12:16:36,687 | ERROR | SQL execution FAILED | Execution ID: 04c89165-773f-46d8-a64b-dbd60aca08a7 | Database: silcldb0 | User: SIL_INTERN | Duration: 20.54 ms | Oracle Error Code: 904 | Error Message: ORA-00904: "INVALID_COLUMN": invalid identifier
+Help: https://docs.oracle.com/error-help/db/ora-00904/ | SQL: SELECT INVALID_COLUMN
+                FROM EMPLOYEES
+2026-12-22 12:16:36,739 | ERROR | SQL execution FAILED | Execution ID: d7cbf8c0-9c6d-4d0d-a98c-79b1f1ef07e0 | Database: silcldb0 | User: SIL_INTERN | Duration: 40.34 ms | Oracle Error Code: 942 | Error Message: ORA-00942: table or view does not exist
+Help: https://docs.oracle.com/error-help/db/ora-00942/ | SQL: SELECT *
+                FROM NONEXISTENT_TABLE
+2026-12-22 12:20:46,905 | INFO | SQL execution SUCCESS | Execution ID: 1e57bf25-88be-401d-9f83-e920ad65d42f | Database: silcldb0 | User: SIL_INTERN | Duration: 74.57 ms | Rows: 107 | Truncated: False | SQL: SELECT *
+                           FROM EMPLOYEES
+2026-12-22 12:20:46,979 | ERROR | SQL execution FAILED | Execution ID: 08d24ffe-4235-418b-8529-843019177da7 | Database: silcldb0 | User: SIL_INTERN | Duration: 11.29 ms | Oracle Error Code: 942 | Error Message: ORA-00942: table or view does not exist
+Help: https://docs.oracle.com/error-help/db/ora-00942/ | SQL: SELECT *
+                           FROM NONEXISTENT_TABLE
+2026-12-22 12:20:47,022 | INFO | SQL execution SUCCESS | Execution ID: dde1d335-9956-42a6-bcb9-1bc4fd4ee7ec | Database: silcldb0 | User: SIL_INTERN | Duration: 17.76 ms | Rows: 107 | Truncated: False | SQL: SELECT E.EMPLOYEE_ID,
+                                  E.FIRST_NAME,
+                                  D.DEPARTMENT_NAME
+                           FROM EMPLOYEES E
+                                    JOIN DEPARTMENTS D
+                                         ON E.DEPARTMENT_ID = D.DEPARTMENT_ID
+2026-12-22 12:20:47,079 | ERROR | SQL execution FAILED | Execution ID: 0ff7eacd-797e-40b5-a186-63bea6f56458 | Database: silcldb0 | User: SIL_INTERN | Duration: 14.67 ms | Oracle Error Code: 904 | Error Message: ORA-00904: "INVALID_COLUMN": invalid identifier
+Help: https://docs.oracle.com/error-help/db/ora-00904/ | SQL: SELECT INVALID_COLUMN
+                           FROM EMPLOYEES
+2026-12-22 12:20:47,109 | ERROR | SQL execution FAILED | Execution ID: 2ea58a1a-e25d-4a24-bfc1-93b4c4dbe532 | Database: silcldb0 | User: SIL_INTERN | Duration: 12.16 ms | Oracle Error Code: 942 | Error Message: ORA-00942: table or view does not exist
+Help: https://docs.oracle.com/error-help/db/ora-00942/ | SQL: SELECT *
+                           FROM NONEXISTENT_TABLE
+2026-12-22 12:20:47,233 | INFO | SQL execution SUCCESS | Execution ID: 0eead98e-d808-4921-afe7-d20673e973dd | Database: silcldb0 | User: SIL_INTERN | Duration: 25.82 ms | Rows: 107 | Truncated: False | SQL: SELECT * FROM EMPLOYEES
+2026-12-22 12:20:47,271 | INFO | SQL execution SUCCESS | Execution ID: 2cbec0eb-2195-41c3-abbf-584cdf485c6b | Database: silcldb0 | User: SIL_INTERN | Duration: 19.04 ms | Rows: 107 | Truncated: False | SQL: WITH E AS (
+                    SELECT *
+                    FROM EMPLOYEES
+                )
+                SELECT *
+                FROM E
+2026-12-22 12:20:47,535 | ERROR | SQL execution FAILED | Execution ID: 957b5b8b-cfb9-487b-b5ab-6ae6d17daa87 | Database: silcldb0 | User: SIL_INTERN | Duration: 245.49 ms | Oracle Error Code: 904 | Error Message: ORA-00904: "INVALID_COLUMN": invalid identifier
+Help: https://docs.oracle.com/error-help/db/ora-00904/ | SQL: SELECT INVALID_COLUMN
+                FROM EMPLOYEES
+2026-12-22 12:20:47,603 | ERROR | SQL execution FAILED | Execution ID: fa8a281b-0721-44f1-a09a-6ed29eb77aa9 | Database: silcldb0 | User: SIL_INTERN | Duration: 33.86 ms | Oracle Error Code: 942 | Error Message: ORA-00942: table or view does not exist
+Help: https://docs.oracle.com/error-help/db/ora-00942/ | SQL: SELECT *
+                FROM NONEXISTENT_TABLE
+2026-12-22 12:23:23,542 | INFO | SQL execution SUCCESS | Execution ID: 6e4a7aca-24cf-445d-ab69-10219b52ef52 | Database: silcldb0 | User: SIL_INTERN | Duration: 33.16 ms | Rows: 107 | Truncated: False | SQL: SELECT *
+                           FROM EMPLOYEES
+2026-12-22 12:23:23,609 | ERROR | SQL execution FAILED | Execution ID: 3c8cccdd-5dea-437a-88f3-9c03fa7e907a | Database: silcldb0 | User: SIL_INTERN | Duration: 17.63 ms | Oracle Error Code: 942 | Error Message: ORA-00942: table or view does not exist
+Help: https://docs.oracle.com/error-help/db/ora-00942/ | SQL: SELECT *
+                           FROM NONEXISTENT_TABLE
+2026-12-22 12:23:23,683 | INFO | SQL execution SUCCESS | Execution ID: e893d97f-10d4-4f06-a11b-e991cb8ddd47 | Database: silcldb0 | User: SIL_INTERN | Duration: 39.88 ms | Rows: 107 | Truncated: False | SQL: SELECT E.EMPLOYEE_ID,
+                                  E.FIRST_NAME,
+                                  D.DEPARTMENT_NAME
+                           FROM EMPLOYEES E
+                                    JOIN DEPARTMENTS D
+                                         ON E.DEPARTMENT_ID = D.DEPARTMENT_ID
+2026-12-22 12:23:23,744 | ERROR | SQL execution FAILED | Execution ID: d6467c20-2ada-4716-91c5-0c64f7ad5e34 | Database: silcldb0 | User: SIL_INTERN | Duration: 31.64 ms | Oracle Error Code: 904 | Error Message: ORA-00904: "INVALID_COLUMN": invalid identifier
+Help: https://docs.oracle.com/error-help/db/ora-00904/ | SQL: SELECT INVALID_COLUMN
+                           FROM EMPLOYEES
+2026-12-22 12:23:23,779 | ERROR | SQL execution FAILED | Execution ID: fd672d0f-6c29-4eef-915a-f4e58cee30b1 | Database: silcldb0 | User: SIL_INTERN | Duration: 14.78 ms | Oracle Error Code: 942 | Error Message: ORA-00942: table or view does not exist
+Help: https://docs.oracle.com/error-help/db/ora-00942/ | SQL: SELECT *
+                           FROM NONEXISTENT_TABLE
+2026-12-22 12:23:23,901 | INFO | SQL execution SUCCESS | Execution ID: becec596-623e-4009-b5cf-b20513ae1ba5 | Database: silcldb0 | User: SIL_INTERN | Duration: 14.77 ms | Rows: 2 | Truncated: False | SQL: SELECT * FROM EMPLOYEES WHERE ROWNUM <= 2
+2026-12-22 12:23:23,938 | ERROR | SQL execution FAILED | Execution ID: 2bd1fb2a-061c-4375-b3fb-ed9223701c3a | Database: silcldb0 | User: SIL_INTERN | Duration: 23.99 ms | Oracle Error Code: 904 | Error Message: ORA-00904: "INVALID_COLUMN": invalid identifier
+Help: https://docs.oracle.com/error-help/db/ora-00904/ | SQL: SELECT INVALID_COLUMN FROM EMPLOYEES
+2026-12-22 12:23:23,956 | INFO | SQL execution SUCCESS | Execution ID: 2ec36743-90e5-4812-bf8d-24bd7d8a1fa5 | Database: silcldb0 | User: SIL_INTERN | Duration: 8.34 ms | Rows: 1 | Truncated: False | SQL: SELECT COUNT(*) AS TOTAL_EMPLOYEES FROM EMPLOYEES
+2026-12-22 12:23:23,993 | INFO | SQL execution SUCCESS | Execution ID: 87b6b08e-42db-4985-80fe-04604ebb031a | Database: silcldb0 | User: SIL_INTERN | Duration: 23.90 ms | Rows: 107 | Truncated: False | SQL: SELECT * FROM EMPLOYEES
+2026-12-22 12:23:24,036 | INFO | SQL execution SUCCESS | Execution ID: 4b496942-1e29-4060-a1b3-c56ba1304153 | Database: silcldb0 | User: SIL_INTERN | Duration: 27.18 ms | Rows: 107 | Truncated: False | SQL: WITH E AS (
+                    SELECT *
+                    FROM EMPLOYEES
+                )
+                SELECT *
+                FROM E
+2026-12-22 12:23:24,068 | ERROR | SQL execution FAILED | Execution ID: 618917f0-7c3d-468c-9685-385e6fcc4dde | Database: silcldb0 | User: SIL_INTERN | Duration: 17.59 ms | Oracle Error Code: 904 | Error Message: ORA-00904: "INVALID_COLUMN": invalid identifier
+Help: https://docs.oracle.com/error-help/db/ora-00904/ | SQL: SELECT INVALID_COLUMN
+                FROM EMPLOYEES
+2026-12-22 12:23:24,111 | ERROR | SQL execution FAILED | Execution ID: df721991-59d2-46a9-a18f-2f340b2eabb3 | Database: silcldb0 | User: SIL_INTERN | Duration: 24.79 ms | Oracle Error Code: 942 | Error Message: ORA-00942: table or view does not exist
+Help: https://docs.oracle.com/error-help/db/ora-00942/ | SQL: SELECT *
+                FROM NONEXISTENT_TABLE
+2026-12-22 12:25:40,874 | INFO | SQL execution SUCCESS | Execution ID: 63db5eba-b544-4173-9bcb-398cd77f356a | Database: silcldb0 | User: SIL_INTERN | Duration: 14.60 ms | Rows: 107 | Truncated: False | SQL: SELECT *
+                           FROM EMPLOYEES
+2026-12-22 12:25:40,924 | ERROR | SQL execution FAILED | Execution ID: 070d06b8-6bcb-4276-a8e2-fb42b2cc634e | Database: silcldb0 | User: SIL_INTERN | Duration: 16.35 ms | Oracle Error Code: 942 | Error Message: ORA-00942: table or view does not exist
+Help: https://docs.oracle.com/error-help/db/ora-00942/ | SQL: SELECT *
+                           FROM NONEXISTENT_TABLE
+2026-12-22 12:25:40,947 | INFO | SQL execution SUCCESS | Execution ID: e3ed4d31-cfcb-4bdf-9124-c160f4c182db | Database: silcldb0 | User: SIL_INTERN | Duration: 11.30 ms | Rows: 107 | Truncated: False | SQL: SELECT E.EMPLOYEE_ID,
+                                  E.FIRST_NAME,
+                                  D.DEPARTMENT_NAME
+                           FROM EMPLOYEES E
+                                    JOIN DEPARTMENTS D
+                                         ON E.DEPARTMENT_ID = D.DEPARTMENT_ID
+2026-12-22 12:25:40,981 | ERROR | SQL execution FAILED | Execution ID: 81ae2379-1434-464c-bc78-e4fa68ef0498 | Database: silcldb0 | User: SIL_INTERN | Duration: 8.98 ms | Oracle Error Code: 904 | Error Message: ORA-00904: "INVALID_COLUMN": invalid identifier
+Help: https://docs.oracle.com/error-help/db/ora-00904/ | SQL: SELECT INVALID_COLUMN
+                           FROM EMPLOYEES
+2026-12-22 12:25:41,000 | ERROR | SQL execution FAILED | Execution ID: 3b1f00e4-0299-4a5d-9473-ce09bf15bffb | Database: silcldb0 | User: SIL_INTERN | Duration: 9.46 ms | Oracle Error Code: 942 | Error Message: ORA-00942: table or view does not exist
+Help: https://docs.oracle.com/error-help/db/ora-00942/ | SQL: SELECT *
+                           FROM NONEXISTENT_TABLE
+2026-12-22 12:25:41,021 | INFO | SQL execution SUCCESS | Execution ID: 73e7fb81-a7aa-4e6a-81b0-e2a743dcda6b | Database: silcldb0 | User: SIL_INTERN | Duration: 10.16 ms | Rows: 2 | Truncated: False | SQL: SELECT * FROM EMPLOYEES WHERE ROWNUM <= 2
+2026-12-22 12:25:41,061 | ERROR | SQL execution FAILED | Execution ID: 1286e13e-bf4c-4425-8f45-9a5a58a1574f | Database: silcldb0 | User: SIL_INTERN | Duration: 10.89 ms | Oracle Error Code: 904 | Error Message: ORA-00904: "INVALID_COLUMN": invalid identifier
+Help: https://docs.oracle.com/error-help/db/ora-00904/ | SQL: SELECT INVALID_COLUMN FROM EMPLOYEES
+2026-12-22 12:25:41,089 | INFO | SQL execution SUCCESS | Execution ID: 7d3ada9c-bd85-478e-a614-c56cd5c307b1 | Database: silcldb0 | User: SIL_INTERN | Duration: 6.76 ms | Rows: 1 | Truncated: False | SQL: SELECT COUNT(*) AS TOTAL_EMPLOYEES FROM EMPLOYEES
+2026-12-22 12:25:41,213 | INFO | SQL execution SUCCESS | Execution ID: 3a7de96e-8c5f-4a6d-80eb-d351deb86020 | Database: silcldb0 | User: SIL_INTERN | Duration: 14.17 ms | Rows: 107 | Truncated: False | SQL: SELECT * FROM EMPLOYEES
+2026-12-22 12:25:41,239 | INFO | SQL execution SUCCESS | Execution ID: e44baede-a381-4f5c-9caa-a195b425b122 | Database: silcldb0 | User: SIL_INTERN | Duration: 12.79 ms | Rows: 107 | Truncated: False | SQL: WITH E AS (
+                    SELECT *
+                    FROM EMPLOYEES
+                )
+                SELECT *
+                FROM E
+2026-12-22 12:25:41,320 | ERROR | SQL execution FAILED | Execution ID: 4cc49f58-3c75-41ea-bb82-bf99d23d01ff | Database: silcldb0 | User: SIL_INTERN | Duration: 50.37 ms | Oracle Error Code: 904 | Error Message: ORA-00904: "INVALID_COLUMN": invalid identifier
+Help: https://docs.oracle.com/error-help/db/ora-00904/ | SQL: SELECT INVALID_COLUMN
+                FROM EMPLOYEES
+2026-12-22 12:25:41,344 | ERROR | SQL execution FAILED | Execution ID: 7da77f2f-8732-4787-bedc-9d42d5c67207 | Database: silcldb0 | User: SIL_INTERN | Duration: 13.10 ms | Oracle Error Code: 942 | Error Message: ORA-00942: table or view does not exist
+Help: https://docs.oracle.com/error-help/db/ora-00942/ | SQL: SELECT *
+                FROM NONEXISTENT_TABLE
+2026-12-22 12:38:17,277 | INFO | SQL execution SUCCESS | Execution ID: bb2d4ef1-ca46-4b95-96e2-c6d3ed54faf2 | Database: silcldb0 | User: SIL_INTERN | Duration: 23.62 ms | Rows: 107 | Truncated: False | SQL: SELECT *
+                           FROM EMPLOYEES
+2026-12-22 12:38:17,438 | INFO | SQL execution SUCCESS | Execution ID: 6977fa46-c0af-4ec8-87bd-c24d25a40081 | Database: silcldb0 | User: SIL_INTERN | Duration: 59.94 ms | Rows: 107 | Truncated: False | SQL: SELECT E.EMPLOYEE_ID,
+                                  E.FIRST_NAME,
+                                  D.DEPARTMENT_NAME
+                           FROM EMPLOYEES E
+                                    JOIN DEPARTMENTS D
+                                         ON E.DEPARTMENT_ID = D.DEPARTMENT_ID
+2026-12-22 12:38:17,622 | INFO | SQL execution SUCCESS | Execution ID: a6a194ba-a834-4578-8a0c-7ae6fff824e7 | Database: silcldb0 | User: SIL_INTERN | Duration: 14.53 ms | Rows: 2 | Truncated: False | SQL: SELECT * FROM EMPLOYEES WHERE ROWNUM <= 2
+2026-12-22 12:38:17,679 | INFO | SQL execution SUCCESS | Execution ID: 07d6d064-d9b3-4a37-95ac-29901bb61cf2 | Database: silcldb0 | User: SIL_INTERN | Duration: 8.11 ms | Rows: 1 | Truncated: False | SQL: SELECT COUNT(*) AS TOTAL_EMPLOYEES FROM EMPLOYEES
+2026-12-22 12:38:17,808 | INFO | SQL execution SUCCESS | Execution ID: 3589f7b3-8548-4b11-be72-25df5ad56755 | Database: silcldb0 | User: SIL_INTERN | Duration: 21.90 ms | Rows: 107 | Truncated: False | SQL: SELECT * FROM EMPLOYEES
+2026-12-22 12:38:17,854 | INFO | SQL execution SUCCESS | Execution ID: f282ace1-8077-4099-b7ae-f665aebfa5aa | Database: silcldb0 | User: SIL_INTERN | Duration: 32.12 ms | Rows: 107 | Truncated: False | SQL: WITH E AS (
+                    SELECT *
+                    FROM EMPLOYEES
+                )
+                SELECT *
+                FROM E
+2026-12-22 12:48:30,313 | INFO | SQL execution SUCCESS | Execution ID: 35b98541-c54b-4c41-affb-534e9d43f15e | Database: silcldb0 | User: SIL_INTERN | Duration: 71.20 ms | Rows: 107 | Truncated: False | SQL: SELECT *
+                           FROM EMPLOYEES
+2026-12-22 12:48:30,443 | ERROR | SQL execution FAILED | Execution ID: 9f60ee12-869a-482a-827f-b3744e97f3f4 | Database: silcldb0 | User: SIL_INTERN | Duration: 50.57 ms | Oracle Error Code: 942 | Error Message: ORA-00942: table or view does not exist
+Help: https://docs.oracle.com/error-help/db/ora-00942/ | SQL: SELECT *
+                           FROM NONEXISTENT_TABLE
+2026-12-22 12:48:30,582 | INFO | SQL execution SUCCESS | Execution ID: 947cb585-68c1-41e4-929d-e12e0448fe93 | Database: silcldb0 | User: SIL_INTERN | Duration: 102.68 ms | Rows: 107 | Truncated: False | SQL: SELECT E.EMPLOYEE_ID,
+                                  E.FIRST_NAME,
+                                  D.DEPARTMENT_NAME
+                           FROM EMPLOYEES E
+                                    JOIN DEPARTMENTS D
+                                         ON E.DEPARTMENT_ID = D.DEPARTMENT_ID
+2026-12-22 12:48:30,742 | ERROR | SQL execution FAILED | Execution ID: 22ab6640-c163-4bc8-947b-77a06344f17f | Database: silcldb0 | User: SIL_INTERN | Duration: 94.09 ms | Oracle Error Code: 904 | Error Message: ORA-00904: "INVALID_COLUMN": invalid identifier
+Help: https://docs.oracle.com/error-help/db/ora-00904/ | SQL: SELECT INVALID_COLUMN
+                           FROM EMPLOYEES
+2026-12-22 12:48:30,827 | ERROR | SQL execution FAILED | Execution ID: c560f2e1-7032-4ff2-8c8b-a1550501d20e | Database: silcldb0 | User: SIL_INTERN | Duration: 38.24 ms | Oracle Error Code: 942 | Error Message: ORA-00942: table or view does not exist
+Help: https://docs.oracle.com/error-help/db/ora-00942/ | SQL: SELECT *
+                           FROM NONEXISTENT_TABLE
+2026-12-22 12:48:31,112 | INFO | SQL execution SUCCESS | Execution ID: e9b9dac8-fb4d-4762-b44d-79a9bb7a0dbd | Database: silcldb0 | User: SIL_INTERN | Duration: 253.37 ms | Rows: 2 | Truncated: False | SQL: SELECT * FROM EMPLOYEES WHERE ROWNUM <= 2
+2026-12-22 12:48:31,379 | ERROR | SQL execution FAILED | Execution ID: 1c5a96b4-dcf9-43f5-8184-0afb93d8369b | Database: silcldb0 | User: SIL_INTERN | Duration: 25.56 ms | Oracle Error Code: 904 | Error Message: ORA-00904: "INVALID_COLUMN": invalid identifier
+Help: https://docs.oracle.com/error-help/db/ora-00904/ | SQL: SELECT INVALID_COLUMN FROM EMPLOYEES
+2026-12-22 12:48:31,403 | INFO | SQL execution SUCCESS | Execution ID: 3705cfd4-6e48-491e-92c2-862e692b8d03 | Database: silcldb0 | User: SIL_INTERN | Duration: 6.52 ms | Rows: 1 | Truncated: False | SQL: SELECT COUNT(*) AS TOTAL_EMPLOYEES FROM EMPLOYEES
+2026-12-22 12:48:34,877 | INFO | SQL execution SUCCESS | Execution ID: adef3c6e-82d6-4817-8832-020c323cafb4 | Database: silcldb0 | User: SIL_INTERN | Duration: 41.71 ms | Rows: 107 | Truncated: False | SQL: SELECT * FROM EMPLOYEES
+2026-12-22 12:48:34,947 | INFO | SQL execution SUCCESS | Execution ID: d4cbdcd3-0acc-450f-a719-bba197e8196d | Database: silcldb0 | User: SIL_INTERN | Duration: 22.37 ms | Rows: 107 | Truncated: False | SQL: WITH E AS (
+                    SELECT *
+                    FROM EMPLOYEES
+                )
+                SELECT *
+                FROM E
+2026-12-22 12:48:35,021 | ERROR | SQL execution FAILED | Execution ID: 79a4af88-a9df-4994-b435-6ad119f4b9d3 | Database: silcldb0 | User: SIL_INTERN | Duration: 59.89 ms | Oracle Error Code: 904 | Error Message: ORA-00904: "INVALID_COLUMN": invalid identifier
+Help: https://docs.oracle.com/error-help/db/ora-00904/ | SQL: SELECT INVALID_COLUMN
+                FROM EMPLOYEES
+2026-12-22 12:48:35,355 | ERROR | SQL execution FAILED | Execution ID: b9a92f44-b172-49e3-b44c-9d1a293e03c4 | Database: silcldb0 | User: SIL_INTERN | Duration: 71.69 ms | Oracle Error Code: 942 | Error Message: ORA-00942: table or view does not exist
+Help: https://docs.oracle.com/error-help/db/ora-00942/ | SQL: SELECT *
+                FROM NONEXISTENT_TABLE
+2026-12-22 12:51:26,253 | INFO | SQL execution SUCCESS | Execution ID: 39fd44fa-b1e0-42d7-a593-ccea43862b66 | Database: silcldb0 | User: SIL_INTERN | Duration: 14.44 ms | Rows: 107 | Truncated: False | SQL: SELECT *
+                           FROM EMPLOYEES
+2026-12-22 12:51:26,303 | ERROR | SQL execution FAILED | Execution ID: b1be69aa-5ecb-4788-9977-cf717b6f30b3 | Database: silcldb0 | User: SIL_INTERN | Duration: 11.65 ms | Oracle Error Code: 942 | Error Message: ORA-00942: table or view does not exist
+Help: https://docs.oracle.com/error-help/db/ora-00942/ | SQL: SELECT *
+                           FROM NONEXISTENT_TABLE
+2026-12-22 12:51:26,327 | INFO | SQL execution SUCCESS | Execution ID: 13fd0120-aa05-44f7-9d1d-84bd4602aefd | Database: silcldb0 | User: SIL_INTERN | Duration: 12.40 ms | Rows: 107 | Truncated: False | SQL: SELECT E.EMPLOYEE_ID,
+                                  E.FIRST_NAME,
+                                  D.DEPARTMENT_NAME
+                           FROM EMPLOYEES E
+                                    JOIN DEPARTMENTS D
+                                         ON E.DEPARTMENT_ID = D.DEPARTMENT_ID
+2026-12-22 12:51:26,355 | ERROR | SQL execution FAILED | Execution ID: 83f08012-29dd-4a5a-bac6-f9f4a3ac8064 | Database: silcldb0 | User: SIL_INTERN | Duration: 9.62 ms | Oracle Error Code: 904 | Error Message: ORA-00904: "INVALID_COLUMN": invalid identifier
+Help: https://docs.oracle.com/error-help/db/ora-00904/ | SQL: SELECT INVALID_COLUMN
+                           FROM EMPLOYEES
+2026-12-22 12:51:26,374 | ERROR | SQL execution FAILED | Execution ID: e88cf279-7e17-4d54-83a6-051d960a2051 | Database: silcldb0 | User: SIL_INTERN | Duration: 10.31 ms | Oracle Error Code: 942 | Error Message: ORA-00942: table or view does not exist
+Help: https://docs.oracle.com/error-help/db/ora-00942/ | SQL: SELECT *
+                           FROM NONEXISTENT_TABLE
+2026-12-22 12:51:26,406 | INFO | SQL execution SUCCESS | Execution ID: 1fbbe445-eec8-4786-806b-90e01fddc4f9 | Database: silcldb0 | User: SIL_INTERN | Duration: 11.77 ms | Rows: 2 | Truncated: False | SQL: SELECT * FROM EMPLOYEES WHERE ROWNUM <= 2
+2026-12-22 12:51:26,438 | ERROR | SQL execution FAILED | Execution ID: 7af2b5ea-b42c-4eb3-bda3-4051d6847428 | Database: silcldb0 | User: SIL_INTERN | Duration: 18.28 ms | Oracle Error Code: 904 | Error Message: ORA-00904: "INVALID_COLUMN": invalid identifier
+Help: https://docs.oracle.com/error-help/db/ora-00904/ | SQL: SELECT INVALID_COLUMN FROM EMPLOYEES
+2026-12-22 12:51:26,455 | INFO | SQL execution SUCCESS | Execution ID: 248805db-4748-4bb2-96cb-a2cc649f03a7 | Database: silcldb0 | User: SIL_INTERN | Duration: 6.53 ms | Rows: 1 | Truncated: False | SQL: SELECT COUNT(*) AS TOTAL_EMPLOYEES FROM EMPLOYEES
+2026-12-22 12:51:29,932 | INFO | SQL execution SUCCESS | Execution ID: bf93294a-7d27-478e-9a9a-db754331d9fb | Database: silcldb0 | User: SIL_INTERN | Duration: 14.76 ms | Rows: 107 | Truncated: False | SQL: SELECT * FROM EMPLOYEES
+2026-12-22 12:51:30,060 | INFO | SQL execution SUCCESS | Execution ID: ea6bff41-9d01-4988-965c-d1406020d7c9 | Database: silcldb0 | User: SIL_INTERN | Duration: 12.78 ms | Rows: 107 | Truncated: False | SQL: WITH E AS (
+                    SELECT *
+                    FROM EMPLOYEES
+                )
+                SELECT *
+                FROM E
+2026-12-22 12:51:30,089 | ERROR | SQL execution FAILED | Execution ID: 57e03301-b018-41b8-8000-6dec33be5b9e | Database: silcldb0 | User: SIL_INTERN | Duration: 8.42 ms | Oracle Error Code: 904 | Error Message: ORA-00904: "INVALID_COLUMN": invalid identifier
+Help: https://docs.oracle.com/error-help/db/ora-00904/ | SQL: SELECT INVALID_COLUMN
+                FROM EMPLOYEES
+2026-12-22 12:51:30,111 | ERROR | SQL execution FAILED | Execution ID: e1abe70c-59cf-44fd-99ba-91ef5341830b | Database: silcldb0 | User: SIL_INTERN | Duration: 12.35 ms | Oracle Error Code: 942 | Error Message: ORA-00942: table or view does not exist
+Help: https://docs.oracle.com/error-help/db/ora-00942/ | SQL: SELECT *
+                FROM NONEXISTENT_TABLE
+2026-12-22 13:08:56,260 | INFO | SQL execution SUCCESS | Execution ID: f441430d-31c4-413a-b00e-8167e3bfd6c3 | Database: silcldb0 | User: SIL_INTERN | Duration: 11.51 ms | Rows: 107 | Truncated: False | SQL: SELECT *
+                           FROM EMPLOYEES
+2026-12-22 13:08:56,298 | ERROR | SQL execution FAILED | Execution ID: d7a1bb9f-aede-4e00-bccb-b9ca04a89993 | Database: silcldb0 | User: SIL_INTERN | Duration: 10.65 ms | Oracle Error Code: 942 | Error Message: ORA-00942: table or view does not exist
+Help: https://docs.oracle.com/error-help/db/ora-00942/ | SQL: SELECT *
+                           FROM NONEXISTENT_TABLE
+2026-12-22 13:08:56,320 | INFO | SQL execution SUCCESS | Execution ID: 0636407e-6bc0-418c-9b50-99179f766513 | Database: silcldb0 | User: SIL_INTERN | Duration: 11.84 ms | Rows: 107 | Truncated: False | SQL: SELECT E.EMPLOYEE_ID,
+                                  E.FIRST_NAME,
+                                  D.DEPARTMENT_NAME
+                           FROM EMPLOYEES E
+                                    JOIN DEPARTMENTS D
+                                         ON E.DEPARTMENT_ID = D.DEPARTMENT_ID
+2026-12-22 13:08:56,354 | ERROR | SQL execution FAILED | Execution ID: 7407d611-f0d4-43e1-8c45-5cddf5e24560 | Database: silcldb0 | User: SIL_INTERN | Duration: 9.73 ms | Oracle Error Code: 904 | Error Message: ORA-00904: "INVALID_COLUMN": invalid identifier
+Help: https://docs.oracle.com/error-help/db/ora-00904/ | SQL: SELECT INVALID_COLUMN
+                           FROM EMPLOYEES
+2026-12-22 13:08:56,374 | ERROR | SQL execution FAILED | Execution ID: 6f3f76a7-dff3-42a9-bd1e-217daa44fa0e | Database: silcldb0 | User: SIL_INTERN | Duration: 9.29 ms | Oracle Error Code: 942 | Error Message: ORA-00942: table or view does not exist
+Help: https://docs.oracle.com/error-help/db/ora-00942/ | SQL: SELECT *
+                           FROM NONEXISTENT_TABLE
+2026-12-22 13:08:56,398 | INFO | SQL execution SUCCESS | Execution ID: 0fb3323e-d317-4fc1-ae52-a8b57cddd0dd | Database: silcldb0 | User: SIL_INTERN | Duration: 11.78 ms | Rows: 2 | Truncated: False | SQL: SELECT * FROM EMPLOYEES WHERE ROWNUM <= 2
+2026-12-22 13:08:56,424 | ERROR | SQL execution FAILED | Execution ID: 5bd95b48-af88-470c-8f8f-f477e128353f | Database: silcldb0 | User: SIL_INTERN | Duration: 10.96 ms | Oracle Error Code: 904 | Error Message: ORA-00904: "INVALID_COLUMN": invalid identifier
+Help: https://docs.oracle.com/error-help/db/ora-00904/ | SQL: SELECT INVALID_COLUMN FROM EMPLOYEES
+2026-12-22 13:08:56,441 | INFO | SQL execution SUCCESS | Execution ID: f5bc767c-be02-4d53-9327-68a31813d223 | Database: silcldb0 | User: SIL_INTERN | Duration: 5.79 ms | Rows: 1 | Truncated: False | SQL: SELECT COUNT(*) AS TOTAL_EMPLOYEES FROM EMPLOYEES
+2026-12-22 13:08:56,573 | INFO | SQL execution SUCCESS | Execution ID: f057e580-ad91-4c9b-a96c-ca8f1e13d38b | Database: silcldb0 | User: SIL_INTERN | Duration: 13.64 ms | Rows: 107 | Truncated: False | SQL: SELECT * FROM EMPLOYEES
+2026-12-22 13:08:56,618 | INFO | SQL execution SUCCESS | Execution ID: 707c50cb-59a4-4a60-b47a-10cdc94013dd | Database: silcldb0 | User: SIL_INTERN | Duration: 32.04 ms | Rows: 107 | Truncated: False | SQL: WITH E AS (SELECT *
+                              FROM EMPLOYEES)
+                   SELECT *
+                   FROM E
+2026-12-22 13:08:56,639 | ERROR | SQL execution FAILED | Execution ID: c6296095-0a69-4d4c-8951-0e8c23114ca4 | Database: silcldb0 | User: SIL_INTERN | Duration: 8.40 ms | Oracle Error Code: 904 | Error Message: ORA-00904: "INVALID_COLUMN": invalid identifier
+Help: https://docs.oracle.com/error-help/db/ora-00904/ | SQL: SELECT INVALID_COLUMN
+                   FROM EMPLOYEES
+2026-12-22 13:08:56,658 | ERROR | SQL execution FAILED | Execution ID: b71e2ec3-f071-4318-8458-98a12e480491 | Database: silcldb0 | User: SIL_INTERN | Duration: 7.74 ms | Oracle Error Code: 942 | Error Message: ORA-00942: table or view does not exist
+Help: https://docs.oracle.com/error-help/db/ora-00942/ | SQL: SELECT *
+                   FROM NONEXISTENT_TABLE
+2026-12-22 13:56:14,487 | INFO | SQL execution SUCCESS | Execution ID: d99244c2-76ef-4400-b407-823a74cbdb11 | Database: silcldb0 | User: SIL_INTERN | Duration: 22.48 ms | Rows: 107 | Truncated: False | SQL: SELECT *
+                           FROM EMPLOYEES
+2026-12-22 13:56:14,609 | ERROR | SQL execution FAILED | Execution ID: dd50046e-89e8-4206-8047-414aa09f0674 | Database: silcldb0 | User: SIL_INTERN | Duration: 11.26 ms | Oracle Error Code: 942 | Error Message: ORA-00942: table or view does not exist
+Help: https://docs.oracle.com/error-help/db/ora-00942/ | SQL: SELECT *
+                           FROM NONEXISTENT_TABLE
+2026-12-22 13:56:14,641 | INFO | SQL execution SUCCESS | Execution ID: c92d0ea4-be08-4adb-8d43-1042e99ff57d | Database: silcldb0 | User: SIL_INTERN | Duration: 22.11 ms | Rows: 107 | Truncated: False | SQL: SELECT E.EMPLOYEE_ID,
+                                  E.FIRST_NAME,
+                                  D.DEPARTMENT_NAME
+                           FROM EMPLOYEES E
+                                    JOIN DEPARTMENTS D
+                                         ON E.DEPARTMENT_ID = D.DEPARTMENT_ID
+2026-12-22 13:56:14,673 | ERROR | SQL execution FAILED | Execution ID: c3ae06ad-d02f-4bac-bf7b-22231abc94ac | Database: silcldb0 | User: SIL_INTERN | Duration: 12.40 ms | Oracle Error Code: 904 | Error Message: ORA-00904: "INVALID_COLUMN": invalid identifier
+Help: https://docs.oracle.com/error-help/db/ora-00904/ | SQL: SELECT INVALID_COLUMN
+                           FROM EMPLOYEES
+2026-12-22 13:56:14,695 | ERROR | SQL execution FAILED | Execution ID: f46103ed-cdd5-4b53-8897-0d95da2e500f | Database: silcldb0 | User: SIL_INTERN | Duration: 10.80 ms | Oracle Error Code: 942 | Error Message: ORA-00942: table or view does not exist
+Help: https://docs.oracle.com/error-help/db/ora-00942/ | SQL: SELECT *
+                           FROM NONEXISTENT_TABLE
+2026-12-22 13:56:14,726 | INFO | SQL execution SUCCESS | Execution ID: 9e320c2e-e6e0-4a73-867d-1271672f0882 | Database: silcldb0 | User: SIL_INTERN | Duration: 15.50 ms | Rows: 2 | Truncated: False | SQL: SELECT * FROM EMPLOYEES WHERE ROWNUM <= 2
+2026-12-22 13:56:14,750 | ERROR | SQL execution FAILED | Execution ID: 699866a3-a395-40a3-b77d-ee695f4a9d58 | Database: silcldb0 | User: SIL_INTERN | Duration: 13.58 ms | Oracle Error Code: 904 | Error Message: ORA-00904: "INVALID_COLUMN": invalid identifier
+Help: https://docs.oracle.com/error-help/db/ora-00904/ | SQL: SELECT INVALID_COLUMN FROM EMPLOYEES
+2026-12-22 13:56:14,776 | INFO | SQL execution SUCCESS | Execution ID: b6d26c7e-2e19-4934-b2ab-4e7e0a62e150 | Database: silcldb0 | User: SIL_INTERN | Duration: 15.70 ms | Rows: 1 | Truncated: False | SQL: SELECT COUNT(*) AS TOTAL_EMPLOYEES FROM EMPLOYEES
+2026-12-22 13:56:14,917 | INFO | SQL execution SUCCESS | Execution ID: 2357318e-82cb-4b59-9a59-6330ebd7bf4c | Database: silcldb0 | User: SIL_INTERN | Duration: 19.90 ms | Rows: 107 | Truncated: False | SQL: SELECT * FROM EMPLOYEES
+2026-12-22 13:56:14,947 | INFO | SQL execution SUCCESS | Execution ID: 52fadafc-0236-4a6d-88b3-a79e0b724a55 | Database: silcldb0 | User: SIL_INTERN | Duration: 19.14 ms | Rows: 107 | Truncated: False | SQL: WITH E AS (SELECT *
+                              FROM EMPLOYEES)
+                   SELECT *
+                   FROM E
+2026-12-22 13:56:14,970 | ERROR | SQL execution FAILED | Execution ID: e9c32e2e-ae7c-4f4e-8df8-b4c80884fdb0 | Database: silcldb0 | User: SIL_INTERN | Duration: 11.81 ms | Oracle Error Code: 904 | Error Message: ORA-00904: "INVALID_COLUMN": invalid identifier
+Help: https://docs.oracle.com/error-help/db/ora-00904/ | SQL: SELECT INVALID_COLUMN
+                   FROM EMPLOYEES
+2026-12-22 13:56:15,000 | ERROR | SQL execution FAILED | Execution ID: bff28178-d0d4-49c5-88b1-38d07d2d450b | Database: silcldb0 | User: SIL_INTERN | Duration: 18.30 ms | Oracle Error Code: 942 | Error Message: ORA-00942: table or view does not exist
+Help: https://docs.oracle.com/error-help/db/ora-00942/ | SQL: SELECT *
+                   FROM NONEXISTENT_TABLE

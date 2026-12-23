@@ -213,6 +213,28 @@ def get_schema_table_constraints(
         table_name
     )
 
+@mcp.tool()
+def get_schema_table_indexes(
+    schema_name: str,
+    table_name: str
+) -> list:
+    """
+    Retrieve index metadata for a table in a specified schema.
+
+    Includes index names, types, uniqueness, status,
+    visibility, tablespace, and indexed columns.
+
+    Supports composite indexes.
+
+    Args:
+        schema_name: Oracle schema owner.
+        table_name: Oracle table name.
+    """
+    return db.get_schema_table_indexes(
+        schema_name,
+        table_name
+    )
+
 
 @mcp.tool()
 def search_schema(keyword: str) -> list:

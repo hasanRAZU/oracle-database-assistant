@@ -725,6 +725,18 @@ async def main():
                 "EMPLOYEES CONSTRAINT METADATA"
             )
 
+            # Schema-specific index metadata
+            await run_test(
+                session,
+                "get_schema_table_indexes",
+                {
+                    "schema_name": "SIL_INTERN",
+                    "table_name": "EMPLOYEES"
+                },
+                "EMPLOYEES INDEX METADATA"
+            )
+
+
 
 
             # 8. Schema search.

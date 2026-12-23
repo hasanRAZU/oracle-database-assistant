@@ -81,3 +81,15 @@ class DatabaseAdapter(ABC):
         raise NotImplementedError(
             "Schema constraint discovery is not supported by this adapter."
         )
+
+    def get_schema_table_indexes(
+        self,
+        schema_name: str,
+        table_name: str
+    ) -> list:
+        """
+        Retrieve index metadata for a table in a specified schema.
+        """
+        raise NotImplementedError(
+            "Index metadata discovery is not supported by this adapter."
+        )

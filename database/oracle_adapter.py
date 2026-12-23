@@ -800,6 +800,97 @@ class OracleAdapter(DatabaseAdapter):
 
 
     @with_pooled_connection
+    def get_schema_table_indexes(
+        self,
+        schema_name: str,
+        table_name: str
+    ) -> list:
+        """
+        Retrieve complete index metadata for a table
+        in an accessible Oracle schema.
+
+        Supports composite indexes and indexed-column ordering.
+        """
+
+        if not isinstance(schema_name, str) or not schema_name.strip():
+            raise ValueError("Provide a valid schema name.")
+
+        if not isinstance(table_name, str) or not table_name.strip():
+            raise ValueError("Provide a valid table name.")
+
+        schema_name = schema_name.strip().upper()
+        table_name = table_name.strip().upper()
+
+        with self.connect().cursor() as cursor:
+
+            cursor.execute("""
+                SELECT
+                    i.OWNER,
+                    i.INDEX_NAME,
+                    i.INDEX_TYPE,
+                    i.TABLE_OWNER,
+                    i.TABLE_NAME,
+                    i.UNIQUENESS,
+                    i.STATUS,
+                    i.VISIBILITY,
+                    i.PARTITIONED,
+                    i.TABLESPACE_NAME,
+                    ic.COLUMN_NAME,
+                    ic.COLUMN_POSITION,
+                    ic.DESCEND
+                FROM ALL_INDEXES i
+
+                LEFT JOIN ALL_IND_COLUMNS ic
+                    ON ic.INDEX_OWNER = i.OWNER
+                   AND ic.INDEX_NAME = i.INDEX_NAME
+                   AND ic.TABLE_OWNER = i.TABLE_OWNER
+                   AND ic.TABLE_NAME = i.TABLE_NAME
+
+                WHERE i.TABLE_OWNER = :schema_name
+                  AND i.TABLE_NAME = :table_name
+
+                ORDER BY
+                    i.INDEX_NAME,
+                    ic.COLUMN_POSITION
+            """, {
+                "schema_name": schema_name,
+                "table_name": table_name
+            })
+
+            index_map = {}
+
+            for row in cursor.fetchall():
+
+                index_name = row[1]
+
+                if index_name not in index_map:
+
+                    index_map[index_name] = {
+                        "INDEX_OWNER": row[0],
+                        "INDEX_NAME": index_name,
+                        "INDEX_TYPE": row[2],
+                        "TABLE_OWNER": row[3],
+                        "TABLE_NAME": row[4],
+                        "UNIQUENESS": row[5],
+                        "STATUS": row[6],
+                        "VISIBILITY": row[7],
+                        "PARTITIONED": row[8],
+                        "TABLESPACE_NAME": row[9],
+                        "COLUMNS": []
+                    }
+
+                if row[10] is not None:
+
+                    index_map[index_name]["COLUMNS"].append({
+                        "COLUMN_NAME": row[10],
+                        "COLUMN_POSITION": row[11],
+                        "ORDER": row[12]
+                    })
+
+            return list(index_map.values())
+
+
+    @with_pooled_connection
     def search_schema(self, keyword: str) -> list:
 
         keywords = keyword.strip().upper().split()

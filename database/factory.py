@@ -17,3 +17,16 @@ def get_database_adapter():
     raise ValueError(
         f"Unsupported database type: {db_type}"
     )
+
+
+    def get_schema_table_relationships(
+        self,
+        schema_name: str,
+        table_name: str
+    ) -> list:
+        """
+        Retrieve relationships for a table across accessible schemas.
+        """
+        raise NotImplementedError(
+            "Schema relationship discovery is not supported by this adapter."
+        )

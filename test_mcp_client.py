@@ -687,6 +687,33 @@ async def main():
                 "EMPLOYEES TABLE RELATIONSHIPS"
             )
 
+            # Schema-aware relationship discovery
+            await run_test(
+                session,
+                "get_schema_table_relationships",
+                {
+                    "schema_name": "SIL_INTERN",
+                    "table_name": "EMPLOYEES"
+                },
+                "EMPLOYEES SCHEMA RELATIONSHIPS"
+            )
+
+            # -----------------------------------------------------
+
+            await run_test(
+                session,
+                "get_schema_table_relationships",
+                {
+                    "schema_name": "SIL_INTERN",
+                    "table_name": "DEPARTMENTS"
+                },
+                "DEPARTMENTS SCHEMA RELATIONSHIPS"
+            )
+
+
+            # ------------------------------------------------------
+
+
             # Comprehensive constraint metadata
             await run_test(
                 session,

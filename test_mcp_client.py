@@ -660,6 +660,25 @@ async def main():
                 "EMPLOYEES TABLE STRUCTURE"
             )
 
+            # Schema-specific table discovery
+            await run_test(
+                session,
+                "list_schema_tables",
+                {"schema_name": "SIL_INTERN"},
+                "TABLES IN SIL_INTERN SCHEMA"
+            )
+
+            # Detailed schema-specific column metadata
+            await run_test(
+                session,
+                "get_schema_table_structure",
+                {
+                    "schema_name": "SIL_INTERN",
+                    "table_name": "EMPLOYEES"
+                },
+                "DETAILED EMPLOYEES COLUMN METADATA"
+            )
+
             # 7. Table relationships.
             await run_test(
                 session,

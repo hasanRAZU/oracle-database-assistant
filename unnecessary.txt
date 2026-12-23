@@ -1,1 +1,1 @@
-phase02/step06_index_metadata completed
+phase02/step07_view_metadata initiated

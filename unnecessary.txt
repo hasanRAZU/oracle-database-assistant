@@ -1,1 +1,1 @@
-Phase 02 step 03 Table Metadata Initialized
+phase02/step04_constraint_metadata Initialized

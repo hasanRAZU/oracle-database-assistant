@@ -545,6 +545,129 @@ class OracleAdapter(DatabaseAdapter):
                 for row in cursor.fetchall()
             ]
 
+
+    @with_pooled_connection
+    def get_schema_table_constraints(
+        self,
+        schema_name: str,
+        table_name: str
+    ) -> list:
+        """
+        Retrieve complete Oracle constraint metadata
+        for a table in an accessible schema.
+        """
+
+        if not isinstance(schema_name, str) or not schema_name.strip():
+            raise ValueError("Provide a valid schema name.")
+
+        if not isinstance(table_name, str) or not table_name.strip():
+            raise ValueError("Provide a valid table name.")
+
+        schema_name = schema_name.strip().upper()
+        table_name = table_name.strip().upper()
+
+        with self.connect().cursor() as cursor:
+
+            cursor.execute("""
+                SELECT
+                    c.OWNER,
+                    c.CONSTRAINT_NAME,
+                    c.CONSTRAINT_TYPE,
+                    c.TABLE_NAME,
+                    cc.COLUMN_NAME,
+                    cc.POSITION,
+                    c.R_OWNER,
+                    rc.TABLE_NAME AS REFERENCED_TABLE,
+                    rcc.COLUMN_NAME AS REFERENCED_COLUMN,
+                    c.STATUS,
+                    c.VALIDATED,
+                    c.DEFERRABLE,
+                    c.DEFERRED,
+                    c.DELETE_RULE,
+                    c.SEARCH_CONDITION
+                FROM ALL_CONSTRAINTS c
+
+                LEFT JOIN ALL_CONS_COLUMNS cc
+                    ON cc.OWNER = c.OWNER
+                   AND cc.CONSTRAINT_NAME = c.CONSTRAINT_NAME
+                   AND cc.TABLE_NAME = c.TABLE_NAME
+
+                LEFT JOIN ALL_CONSTRAINTS rc
+                    ON rc.OWNER = c.R_OWNER
+                   AND rc.CONSTRAINT_NAME = c.R_CONSTRAINT_NAME
+
+                LEFT JOIN ALL_CONS_COLUMNS rcc
+                    ON rcc.OWNER = rc.OWNER
+                   AND rcc.CONSTRAINT_NAME = rc.CONSTRAINT_NAME
+                   AND rcc.TABLE_NAME = rc.TABLE_NAME
+                   AND rcc.POSITION = cc.POSITION
+
+                WHERE c.OWNER = :schema_name
+                  AND c.TABLE_NAME = :table_name
+                  AND c.CONSTRAINT_TYPE IN ('P', 'R', 'U', 'C')
+
+                ORDER BY
+                    c.CONSTRAINT_NAME,
+                    cc.POSITION
+            """, {
+                "schema_name": schema_name,
+                "table_name": table_name
+            })
+
+            constraint_map = {}
+
+            constraint_type_names = {
+                "P": "PRIMARY KEY",
+                "R": "FOREIGN KEY",
+                "U": "UNIQUE",
+                "C": "CHECK"
+            }
+
+            for row in cursor.fetchall():
+
+                constraint_name = row[1]
+
+                if constraint_name not in constraint_map:
+
+                    search_condition = row[14]
+
+                    if hasattr(search_condition, "read"):
+                        search_condition = search_condition.read()
+
+                    constraint_map[constraint_name] = {
+                        "OWNER": row[0],
+                        "CONSTRAINT_NAME": constraint_name,
+                        "CONSTRAINT_TYPE": constraint_type_names[row[2]],
+                        "TABLE_NAME": row[3],
+                        "COLUMNS": [],
+                        "REFERENCED_OWNER": row[6],
+                        "REFERENCED_TABLE": row[7],
+                        "REFERENCED_COLUMNS": [],
+                        "STATUS": row[9],
+                        "VALIDATED": row[10],
+                        "DEFERRABLE": row[11],
+                        "DEFERRED": row[12],
+                        "DELETE_RULE": row[13],
+                        "SEARCH_CONDITION": search_condition
+                    }
+
+                constraint = constraint_map[constraint_name]
+
+                if row[4] is not None:
+                    constraint["COLUMNS"].append({
+                        "COLUMN_NAME": row[4],
+                        "POSITION": row[5]
+                    })
+
+                if row[8] is not None:
+                    constraint["REFERENCED_COLUMNS"].append({
+                        "COLUMN_NAME": row[8],
+                        "POSITION": row[5]
+                    })
+
+            return list(constraint_map.values())
+
+
     @with_pooled_connection
     def search_schema(self, keyword: str) -> list:
 

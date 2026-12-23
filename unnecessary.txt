@@ -1,1 +1,1 @@
-hase02/step05_relationship_mapping Initialized
+phase02/step06_index_metadata initialized

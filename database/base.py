@@ -48,3 +48,24 @@ class DatabaseAdapter(ABC):
     @abstractmethod
     def close(self):
         pass
+
+
+    def list_schema_tables(self, schema_name: str) -> list:
+        """
+        List tables accessible in a specified schema.
+        """
+        raise NotImplementedError(
+            "Schema table discovery is not supported by this adapter."
+        )
+
+    def get_schema_table_structure(
+        self,
+        schema_name: str,
+        table_name: str
+    ) -> list:
+        """
+        Retrieve column metadata for a table in a specified schema.
+        """
+        raise NotImplementedError(
+            "Cross-schema table metadata is not supported by this adapter."
+        )

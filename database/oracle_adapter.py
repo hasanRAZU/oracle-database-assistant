@@ -392,6 +392,115 @@ class OracleAdapter(DatabaseAdapter):
             ]
 
     @with_pooled_connection
+    def list_schema_tables(self, schema_name: str) -> list:
+        """
+        List tables accessible in a specified Oracle schema.
+        """
+
+        if not isinstance(schema_name, str) or not schema_name.strip():
+            raise ValueError("Provide a valid schema name.")
+
+        schema_name = schema_name.strip().upper()
+
+        with self.connect().cursor() as cursor:
+
+            cursor.execute("""
+                SELECT
+                    OWNER,
+                    TABLE_NAME,
+                    TABLESPACE_NAME,
+                    NUM_ROWS,
+                    LAST_ANALYZED,
+                    TEMPORARY,
+                    PARTITIONED
+                FROM ALL_TABLES
+                WHERE OWNER = :schema_name
+                ORDER BY TABLE_NAME
+            """, {
+                "schema_name": schema_name
+            })
+
+            return [
+                {
+                    "OWNER": row[0],
+                    "TABLE_NAME": row[1],
+                    "TABLESPACE_NAME": row[2],
+                    "NUM_ROWS": row[3],
+                    "LAST_ANALYZED": self._convert_oracle_value(row[4]),
+                    "TEMPORARY": row[5],
+                    "PARTITIONED": row[6]
+                }
+                for row in cursor.fetchall()
+            ]
+
+    @with_pooled_connection
+    def get_schema_table_structure(
+        self,
+        schema_name: str,
+        table_name: str
+    ) -> list:
+        """
+        Retrieve detailed column metadata from an accessible
+        Oracle table in any specified schema.
+        """
+
+        if not isinstance(schema_name, str) or not schema_name.strip():
+            raise ValueError("Provide a valid schema name.")
+
+        if not isinstance(table_name, str) or not table_name.strip():
+            raise ValueError("Provide a valid table name.")
+
+        schema_name = schema_name.strip().upper()
+        table_name = table_name.strip().upper()
+
+        with self.connect().cursor() as cursor:
+
+            cursor.execute("""
+                SELECT
+                    OWNER,
+                    TABLE_NAME,
+                    COLUMN_ID,
+                    COLUMN_NAME,
+                    DATA_TYPE,
+                    DATA_LENGTH,
+                    CHAR_LENGTH,
+                    CHAR_USED,
+                    DATA_PRECISION,
+                    DATA_SCALE,
+                    NULLABLE,
+                    HIDDEN_COLUMN,
+                    VIRTUAL_COLUMN
+                FROM ALL_TAB_COLS
+                WHERE OWNER = :schema_name
+                  AND TABLE_NAME = :table_name
+                ORDER BY COLUMN_ID NULLS LAST
+            """, {
+                "schema_name": schema_name,
+                "table_name": table_name
+            })
+
+            return [
+                {
+                    "OWNER": row[0],
+                    "TABLE_NAME": row[1],
+                    "COLUMN_ID": row[2],
+                    "COLUMN_NAME": row[3],
+                    "DATA_TYPE": row[4],
+                    "DATA_LENGTH": row[5],
+                    "CHAR_LENGTH": row[6],
+                    "CHAR_USED": row[7],
+                    "DATA_PRECISION": row[8],
+                    "DATA_SCALE": row[9],
+                    "NULLABLE": row[10],
+                    "HIDDEN_COLUMN": row[11],
+                    "VIRTUAL_COLUMN": row[12]
+                }
+                for row in cursor.fetchall()
+            ]
+
+
+
+    @with_pooled_connection
     def get_table_relationships(self, table_name: str) -> list:
 
         table_name = table_name.strip().upper()

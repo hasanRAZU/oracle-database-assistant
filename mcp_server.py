@@ -108,6 +108,41 @@ def get_table_structure(table_name: str) -> list:
 
 
 @mcp.tool()
+def list_schema_tables(schema_name: str) -> list:
+    """
+    List tables accessible in a specified Oracle schema.
+
+    Args:
+        schema_name: Oracle schema owner.
+
+    Returns table names and available table statistics.
+    """
+    return db.list_schema_tables(schema_name)
+
+
+@mcp.tool()
+def get_schema_table_structure(
+    schema_name: str,
+    table_name: str
+) -> list:
+    """
+    Retrieve detailed column metadata for a table
+    in a specified Oracle schema.
+
+    Args:
+        schema_name: Oracle schema owner.
+        table_name: Oracle table name.
+
+    Returns column names, data types, lengths, precision,
+    scale, nullability, and hidden/virtual column indicators.
+    """
+    return db.get_schema_table_structure(
+        schema_name,
+        table_name
+    )
+
+
+@mcp.tool()
 def get_table_relationships(table_name: str) -> list:
     """
     Retrieve foreign-key relationships involving a specified table.

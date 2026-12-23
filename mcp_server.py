@@ -59,6 +59,35 @@ def list_views() -> list:
 
 
 @mcp.tool()
+def list_schemas() -> list:
+    """
+    Discover Oracle schemas containing objects accessible
+    to the connected database user.
+
+    Returns schema names and their accessible object counts.
+    Use this tool when discovering database schemas.
+    """
+    return db.list_schemas()
+
+
+@mcp.tool()
+def list_schema_objects(schema_name: str) -> list:
+    """
+    List database objects accessible in a specified Oracle schema.
+
+    Args:
+        schema_name: Name of the Oracle schema.
+
+    Returns object owner, name, type, and status.
+    Use this tool to explore tables, views, indexes,
+    procedures, packages, and other database objects.
+    """
+    return db.list_schema_objects(schema_name)
+
+
+
+
+@mcp.tool()
 def get_table_structure(table_name: str) -> list:
     """
     Retrieve the column structure of a specified table.
@@ -223,6 +252,38 @@ def execute_readonly_sql(sql: str) -> list:
     This tool is intended for read-only data retrieval.
     """
     return db.execute_readonly_sql(sql)
+
+
+
+@mcp.tool()
+def get_sql_execution_statistics() -> dict:
+    """
+    Get SQL execution statistics from the Oracle database assistant.
+
+    Returns:
+    - Total SQL executions
+    - Successful executions
+    - Failed executions
+    - Average execution time
+    - Slowest execution time
+    - Total rows returned
+    """
+    return db.get_sql_execution_statistics()
+
+
+@mcp.tool()
+def get_sql_execution_history(limit: int = 50) -> dict:
+    """
+    Retrieve recent SQL execution history.
+
+    Args:
+        limit: Maximum number of execution records to return.
+
+    Returns:
+        Recent SQL execution records, newest first.
+    """
+
+    return db.get_sql_execution_history(limit=limit)
 
 
 if __name__ == "__main__":

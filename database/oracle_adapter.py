@@ -115,8 +115,17 @@ class OracleAdapter(DatabaseAdapter):
             "failed_executions": 0,
             "total_execution_time_ms": 0.0,
             "slowest_execution_ms": 0.0,
+            "fastest_execution_ms": 0.0,
+            "last_execution_time_ms": 0.0,
             "total_rows_returned": 0
         }
+
+        # SQL execution history
+        self._history_lock = threading.Lock()
+        self._sql_execution_history = []
+        self._max_history_records = 500
+
+
 
     def _get_pool(self):
         """
@@ -186,6 +195,24 @@ class OracleAdapter(DatabaseAdapter):
             self.pool.close(force=True)
             self.pool = None
 
+
+
+
+    def list_schemas(self) -> list:
+        """
+        List schemas accessible to the connected database user.
+        """
+        raise NotImplementedError(
+            "Schema discovery is not supported by this adapter."
+        )
+
+    def list_schema_objects(self, schema_name: str) -> list:
+        """
+        List database objects accessible in a specified schema.
+        """
+        raise NotImplementedError(
+            "Schema object discovery is not supported by this adapter."
+        )
 
     def _convert_oracle_value(self, value):
         """
@@ -267,6 +294,70 @@ class OracleAdapter(DatabaseAdapter):
                 }
                 for row in cursor.fetchall()
             ]
+
+
+    @with_pooled_connection
+    def list_schemas(self) -> list:
+        """
+        List schemas containing objects accessible to the
+        connected Oracle user.
+        """
+
+        with self.connect().cursor() as cursor:
+
+            cursor.execute("""
+                SELECT
+                    OWNER,
+                    COUNT(*) AS OBJECT_COUNT
+                FROM ALL_OBJECTS
+                GROUP BY OWNER
+                ORDER BY OWNER
+            """)
+
+            return [
+                {
+                    "SCHEMA_NAME": row[0],
+                    "OBJECT_COUNT": row[1]
+                }
+                for row in cursor.fetchall()
+            ]
+
+    @with_pooled_connection
+    def list_schema_objects(self, schema_name: str) -> list:
+        """
+        List database objects accessible in a specified schema.
+        """
+
+        if not isinstance(schema_name, str) or not schema_name.strip():
+            raise ValueError("Provide a valid schema name.")
+
+        schema_name = schema_name.strip().upper()
+
+        with self.connect().cursor() as cursor:
+
+            cursor.execute("""
+                SELECT
+                    OWNER,
+                    OBJECT_NAME,
+                    OBJECT_TYPE,
+                    STATUS
+                FROM ALL_OBJECTS
+                WHERE OWNER = :schema_name
+                ORDER BY OBJECT_TYPE, OBJECT_NAME
+            """, {
+                "schema_name": schema_name
+            })
+
+            return [
+                {
+                    "OWNER": row[0],
+                    "OBJECT_NAME": row[1],
+                    "OBJECT_TYPE": row[2],
+                    "STATUS": row[3]
+                }
+                for row in cursor.fetchall()
+            ]
+
 
     @with_pooled_connection
     def get_table_structure(self, table_name: str) -> list:
@@ -712,6 +803,101 @@ class OracleAdapter(DatabaseAdapter):
                 execution_time
             )
 
+            if self._sql_stats["fastest_execution_ms"] == 0:
+                self._sql_stats["fastest_execution_ms"] = execution_time
+            else:
+                self._sql_stats["fastest_execution_ms"] = min(
+                    self._sql_stats["fastest_execution_ms"],
+                    execution_time
+                )
+
+            self._sql_stats["last_execution_time_ms"] = execution_time
+
+    def _record_sql_execution(
+        self,
+        execution_id,
+        sql,
+        status,
+        execution_time,
+        rows=0,
+        oracle_error_code=None,
+        error_message=None
+    ):
+        """
+        Store an SQL execution record in memory.
+        """
+
+        from datetime import datetime
+
+        record = {
+            "execution_id": execution_id,
+            "sql": sql,
+            "status": status,
+            "execution_time_ms": round(execution_time, 2),
+            "rows_returned": rows,
+            "oracle_error_code": oracle_error_code,
+            "error_message": error_message,
+            "executed_at": datetime.now().astimezone().isoformat()
+        }
+
+        with self._history_lock:
+            self._sql_execution_history.append(record)
+
+            # Keep only the latest 500 records.
+            if len(self._sql_execution_history) > self._max_history_records:
+                self._sql_execution_history = (
+                    self._sql_execution_history[-self._max_history_records:]
+                )
+
+    def get_sql_execution_statistics(self):
+        """
+        Return SQL execution statistics.
+        """
+
+        with self._stats_lock:
+            stats = self._sql_stats.copy()
+
+        total = stats["total_executions"]
+
+        average_time = (
+            stats["total_execution_time_ms"] / total
+            if total > 0
+            else 0
+        )
+
+        return {
+            **stats,
+            "average_execution_time_ms": round(average_time, 2),
+            "total_execution_time_ms": round(
+                stats["total_execution_time_ms"], 2
+            )
+        }
+
+    def get_sql_execution_history(self, limit=50):
+        """
+        Return recent SQL execution history.
+
+        Args:
+            limit: Maximum number of records to return.
+        """
+
+        if not isinstance(limit, int) or isinstance(limit, bool):
+            raise ValueError("Limit must be an integer.")
+
+        if limit < 1 or limit > 500:
+            raise ValueError("Limit must be between 1 and 500.")
+
+        with self._history_lock:
+            history = self._sql_execution_history.copy()
+
+        # Return the most recent records first.
+        history.reverse()
+
+        return {
+            "total_records": len(history),
+            "returned_records": min(limit, len(history)),
+            "history": history[:limit]
+        }
 
     @with_pooled_connection
     def execute_readonly_sql(self, sql: str) -> list:
@@ -825,6 +1011,14 @@ class OracleAdapter(DatabaseAdapter):
                     rows=len(result)
                 )
 
+                self._record_sql_execution(
+                    execution_id=execution_id,
+                    sql=sql,
+                    status="SUCCESS",
+                    execution_time=execution_time,
+                    rows=len(result)
+                )
+
                 sql_logger.info(
                     "SQL execution SUCCESS | "
                     "Execution ID: %s | "
@@ -868,6 +1062,17 @@ class OracleAdapter(DatabaseAdapter):
             )
 
             execution_time = (time.perf_counter() - start_time) * 1000
+
+            self._record_sql_execution(
+                execution_id=execution_id,
+                sql=sql,
+                status="FAILED",
+                execution_time=execution_time,
+                rows=0,
+                oracle_error_code=oracle_error_code,
+                error_message=oracle_error_message
+            )
+
             self._update_sql_statistics(
                 success=False,
                 execution_time=execution_time
@@ -899,114 +1104,3 @@ class OracleAdapter(DatabaseAdapter):
 
         finally:
             connection.rollback()
-
-
-def _convert_oracle_value(self, value):
-    """
-    Convert Oracle-specific values into JSON-compatible Python values.
-    """
-
-    if isinstance(value, oracledb.LOB):
-
-        lob_data = value.read()
-
-        if isinstance(lob_data, bytes):
-            return {
-                "type": "BLOB",
-                "encoding": "base64",
-                "data": base64.b64encode(lob_data).decode("ascii")
-            }
-
-        return lob_data
-
-    return value
-
-    def get_sql_execution_statistics(self):
-        """
-        Return SQL execution statistics.
-        """
-
-        with self._stats_lock:
-            stats = self._sql_stats.copy()
-
-        total = stats["total_executions"]
-
-        average_time = (
-            stats["total_execution_time_ms"] / total
-            if total > 0
-            else 0
-        )
-
-        return {
-            **stats,
-            "average_execution_time_ms": round(average_time, 2),
-            "total_execution_time_ms": round(
-                stats["total_execution_time_ms"], 2
-            )
-        }
-
-    def _validate_sql_objects(self, sql):
-        """
-        Validate referenced tables and columns against live Oracle metadata.
-
-        This is an additional validation layer. SQLGlot parsing and
-        Oracle database validation remain in place.
-        """
-
-        try:
-            parsed = sqlglot.parse_one(sql, read="oracle")
-
-            tables = {
-                table.name.upper()
-                for table in parsed.find_all(exp.Table)
-                if table.name
-            }
-
-            connection = self.connect()
-
-            if not tables:
-                return
-
-            placeholders = ", ".join(
-                f":{index + 1}"
-                for index in range(len(tables))
-            )
-
-            query = f"""
-                SELECT TABLE_NAME
-                FROM USER_TABLES
-                WHERE TABLE_NAME IN ({placeholders})
-
-                UNION
-
-                SELECT VIEW_NAME AS TABLE_NAME
-                FROM USER_VIEWS
-                WHERE VIEW_NAME IN ({placeholders})
-            """
-
-            table_names = list(tables)
-
-            bind_values = table_names + table_names
-
-            with connection.cursor() as cursor:
-                cursor.execute(query, bind_values)
-
-                existing_tables = {
-                    row[0]
-                    for row in cursor.fetchall()
-                }
-
-            missing_tables = tables - existing_tables
-
-            if missing_tables:
-                raise ValueError(
-                    f"Unknown tables or views: {', '.join(sorted(missing_tables))}"
-                )
-
-        except ValueError:
-            raise
-
-        except Exception as error:
-            raise ValueError(
-                f"SQL object validation failed: {error}"
-            ) from error

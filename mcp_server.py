@@ -169,6 +169,29 @@ def get_table_relationships(table_name: str) -> list:
 
 
 @mcp.tool()
+def get_schema_table_relationships(
+    schema_name: str,
+    table_name: str
+) -> list:
+    """
+    Retrieve foreign-key relationships involving a table
+    across accessible Oracle schemas.
+
+    Args:
+        schema_name: Oracle schema owner of the requested table.
+        table_name: Oracle table name.
+
+    Returns grouped parent-child relationships,
+    column mappings, relationship direction,
+    and constraint properties.
+    """
+    return db.get_schema_table_relationships(
+        schema_name,
+        table_name
+    )
+
+
+@mcp.tool()
 def get_schema_table_constraints(
     schema_name: str,
     table_name: str

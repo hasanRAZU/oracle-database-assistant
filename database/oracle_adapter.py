@@ -547,6 +547,137 @@ class OracleAdapter(DatabaseAdapter):
 
 
     @with_pooled_connection
+    def get_schema_table_relationships(
+        self,
+        schema_name: str,
+        table_name: str
+    ) -> list:
+        """
+        Retrieve foreign-key relationships involving a table
+        across accessible Oracle schemas.
+
+        Supports parent and child relationships,
+        including composite foreign keys.
+        """
+
+        if not isinstance(schema_name, str) or not schema_name.strip():
+            raise ValueError("Provide a valid schema name.")
+
+        if not isinstance(table_name, str) or not table_name.strip():
+            raise ValueError("Provide a valid table name.")
+
+        schema_name = schema_name.strip().upper()
+        table_name = table_name.strip().upper()
+
+        with self.connect().cursor() as cursor:
+
+            cursor.execute("""
+                SELECT
+                    fk.OWNER AS CHILD_OWNER,
+                    fk.CONSTRAINT_NAME,
+                    fk.TABLE_NAME AS CHILD_TABLE,
+                    fkc.COLUMN_NAME AS CHILD_COLUMN,
+
+                    pk.OWNER AS PARENT_OWNER,
+                    pk.TABLE_NAME AS PARENT_TABLE,
+                    pkc.COLUMN_NAME AS PARENT_COLUMN,
+
+                    fkc.POSITION,
+
+                    CASE
+                        WHEN fk.OWNER = :schema_name
+                         AND fk.TABLE_NAME = :table_name
+                        THEN 'CHILD'
+                        ELSE 'PARENT'
+                    END AS RELATIONSHIP_DIRECTION,
+
+                    fk.STATUS,
+                    fk.VALIDATED,
+                    fk.DELETE_RULE
+
+                FROM ALL_CONSTRAINTS fk
+
+                JOIN ALL_CONS_COLUMNS fkc
+                    ON fkc.OWNER = fk.OWNER
+                   AND fkc.CONSTRAINT_NAME = fk.CONSTRAINT_NAME
+                   AND fkc.TABLE_NAME = fk.TABLE_NAME
+
+                JOIN ALL_CONSTRAINTS pk
+                    ON pk.OWNER = fk.R_OWNER
+                   AND pk.CONSTRAINT_NAME = fk.R_CONSTRAINT_NAME
+
+                JOIN ALL_CONS_COLUMNS pkc
+                    ON pkc.OWNER = pk.OWNER
+                   AND pkc.CONSTRAINT_NAME = pk.CONSTRAINT_NAME
+                   AND pkc.TABLE_NAME = pk.TABLE_NAME
+                   AND pkc.POSITION = fkc.POSITION
+
+                WHERE fk.CONSTRAINT_TYPE = 'R'
+                  AND (
+                      (
+                          fk.OWNER = :schema_name
+                          AND fk.TABLE_NAME = :table_name
+                      )
+                      OR
+                      (
+                          pk.OWNER = :schema_name
+                          AND pk.TABLE_NAME = :table_name
+                      )
+                  )
+
+                ORDER BY
+                    fk.OWNER,
+                    fk.TABLE_NAME,
+                    fk.CONSTRAINT_NAME,
+                    fkc.POSITION
+
+            """, {
+                "schema_name": schema_name,
+                "table_name": table_name
+            })
+
+            relationship_map = {}
+
+            for row in cursor.fetchall():
+
+                key = (
+                    row[0],
+                    row[1]
+                )
+
+                if key not in relationship_map:
+
+                    relationship_map[key] = {
+                        "CHILD_OWNER": row[0],
+                        "CONSTRAINT_NAME": row[1],
+                        "CHILD_TABLE": row[2],
+                        "CHILD_COLUMNS": [],
+                        "PARENT_OWNER": row[4],
+                        "PARENT_TABLE": row[5],
+                        "PARENT_COLUMNS": [],
+                        "RELATIONSHIP_DIRECTION": row[8],
+                        "STATUS": row[9],
+                        "VALIDATED": row[10],
+                        "DELETE_RULE": row[11]
+                    }
+
+                relationship = relationship_map[key]
+
+                relationship["CHILD_COLUMNS"].append({
+                    "COLUMN_NAME": row[3],
+                    "POSITION": row[7]
+                })
+
+                relationship["PARENT_COLUMNS"].append({
+                    "COLUMN_NAME": row[6],
+                    "POSITION": row[7]
+                })
+
+            return list(relationship_map.values())
+
+
+
+    @with_pooled_connection
     def get_schema_table_constraints(
         self,
         schema_name: str,

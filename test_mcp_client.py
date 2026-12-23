@@ -687,6 +687,19 @@ async def main():
                 "EMPLOYEES TABLE RELATIONSHIPS"
             )
 
+            # Comprehensive constraint metadata
+            await run_test(
+                session,
+                "get_schema_table_constraints",
+                {
+                    "schema_name": "SIL_INTERN",
+                    "table_name": "EMPLOYEES"
+                },
+                "EMPLOYEES CONSTRAINT METADATA"
+            )
+
+
+
             # 8. Schema search.
             await run_test(
                 session,

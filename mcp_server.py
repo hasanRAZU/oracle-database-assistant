@@ -169,6 +169,29 @@ def get_table_relationships(table_name: str) -> list:
 
 
 @mcp.tool()
+def get_schema_table_constraints(
+    schema_name: str,
+    table_name: str
+) -> list:
+    """
+    Retrieve all accessible constraint metadata for a table.
+
+    Includes primary key, foreign key, unique, and check constraints.
+
+    Args:
+        schema_name: Oracle schema owner.
+        table_name: Oracle table name.
+
+    Returns constraint definitions, participating columns,
+    referenced columns, validation status, and other properties.
+    """
+    return db.get_schema_table_constraints(
+        schema_name,
+        table_name
+    )
+
+
+@mcp.tool()
 def search_schema(keyword: str) -> list:
     """
     Search live Oracle schema metadata using a keyword.

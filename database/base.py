@@ -69,3 +69,15 @@ class DatabaseAdapter(ABC):
         raise NotImplementedError(
             "Cross-schema table metadata is not supported by this adapter."
         )
+
+    def get_schema_table_constraints(
+        self,
+        schema_name: str,
+        table_name: str
+    ) -> list:
+        """
+        Retrieve complete constraint metadata for a table.
+        """
+        raise NotImplementedError(
+            "Schema constraint discovery is not supported by this adapter."
+        )
